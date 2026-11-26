@@ -39,7 +39,12 @@ de:
           text: "Verbinden Sie in Ihrem Benutzerkonto Ihr Bankkonto für Zahlungen und Ihren Kartenleser."
         - title: "Tablet aufstellen"
           text: "Öffnen Sie die Adresse des Terminals auf dem Tablet, und die Spenden können kommen."
-      addresses: "Eine Adresse pro Terminal"
+      guarantee:
+        headline: "Kein Risiko für Sie"
+        fee: "Jahresgebühr"
+        donations: "Spenden im Jahr"
+        refund: "Wir erstatten Ihnen %{amount}"
+        note: "Decken die Spenden die Jahresgebühr nicht, erstatten wir Ihnen die Differenz."
       address_labels: { main: "Haupteingang", reception: "Empfang", cafe: "Café" }
     stats:
       title: "Alle Spenden auf einen Blick"

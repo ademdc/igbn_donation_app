@@ -39,7 +39,12 @@ bs:
           text: "Na korisničkom računu povežite svoj bankovni račun za plaćanje i kartični čitač."
         - title: "Postavite tablet"
           text: "Otvorite adresu terminala na tabletu i spremni ste za donacije."
-      addresses: "Jedna adresa po terminalu"
+      guarantee:
+        headline: "Bez rizika za vas"
+        fee: "Godišnja naknada"
+        donations: "Donacije u godini"
+        refund: "Vraćamo vam %{amount}"
+        note: "Ako donacije ne pokriju godišnju naknadu, vraćamo vam razliku."
       address_labels: { main: "Glavni ulaz", reception: "Recepcija", cafe: "Kafić" }
     stats:
       title: "Sve donacije na jednom mjestu"

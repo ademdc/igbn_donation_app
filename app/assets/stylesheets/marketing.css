@@ -414,26 +414,90 @@ body.marketing {
   max-width: 48ch;
 }
 
-/* The printed poster that hangs at the entrance */
+/* How it works: the money-back guarantee, drawn as bars */
 
-.poster {
+.guarantee {
   justify-self: center;
-  width: min(100%, 20rem);
-  aspect-ratio: 1 / 1.414;
-  padding: 1.75rem 1.5rem;
-  background: var(--paper);
-  border: 1px solid var(--mist);
-  border-radius: 4px;
-  box-shadow: 0 1px 0 var(--mist), 0 24px 48px -16px rgb(18 48 45 / 0.28);
-  transform: rotate(-2.5deg);
-  display: flex;
-  flex-direction: column;
+  width: min(100%, 24rem);
+  margin: 0;
+  padding: clamp(1.5rem, 4vw, 2rem);
+  border-radius: 22px;
+  background: var(--ink);
+  color: var(--plaster);
+  box-shadow: 0 24px 48px -16px rgb(18 48 45 / 0.35);
 }
 
-.poster__title {
-  font-size: 0.85rem;
-  color: var(--ink-soft);
+.guarantee__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.55rem;
+  border-radius: 999px;
+  background: rgb(232 162 58 / 0.16);
+  color: var(--saffron);
+  font-weight: 700;
+  font-size: 0.9rem;
 }
+
+.guarantee__headline {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.guarantee__row { margin-top: 1.4rem; }
+.guarantee__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.95rem;
+  color: var(--mist-strong);
+}
+.guarantee__label strong { color: var(--plaster); font-variant-numeric: tabular-nums; }
+
+.guarantee__track {
+  position: relative;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: rgb(221 231 227 / 0.12);
+  overflow: hidden;
+}
+.guarantee__track span { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+.guarantee__fee { left: 0; width: 100%; background: var(--mist-strong); }
+.guarantee__donated { left: 0; width: var(--donated); background: #4fb3a6; }
+.guarantee__gap {
+  left: calc(var(--donated) + 3px);
+  right: 0;
+  background: repeating-linear-gradient(135deg, var(--saffron) 0 6px, #f0b860 6px 12px);
+}
+
+.guarantee__refund {
+  margin-top: 1.1rem;
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  background: var(--saffron);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.guarantee__note { margin-top: 0.9rem; font-size: 0.95rem; color: var(--mist-strong); }
+
+/* Played once when the card scrolls into view; JS adds the classes, so without it the final state shows */
+.guarantee.will-animate .guarantee__fee { width: 0; }
+.guarantee.will-animate .guarantee__donated { width: 0; }
+.guarantee.will-animate .guarantee__gap { opacity: 0; transform: scaleX(0); transform-origin: left; }
+.guarantee.will-animate .guarantee__refund { opacity: 0; transform: translateY(0.5rem) scale(0.95); }
+
+.guarantee.is-visible .guarantee__fee { width: 100%; transition: width 700ms ease-out; }
+.guarantee.is-visible .guarantee__donated { width: var(--donated); transition: width 1100ms ease-out 500ms; }
+.guarantee.is-visible .guarantee__gap { opacity: 1; transform: none; transition: opacity 300ms ease 1600ms, transform 600ms ease-out 1600ms; }
+.guarantee.is-visible .guarantee__refund { opacity: 1; transform: none; transition: opacity 400ms ease 2100ms, transform 400ms cubic-bezier(.2,1.4,.4,1) 2100ms; }
 
 /* Benefits */
 
@@ -702,7 +766,6 @@ body.marketing {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .poster { transform: rotate(-1.5deg); }
 }
 
 @media (max-width: 760px) {
@@ -1104,13 +1167,6 @@ body.marketing {
 
 .chip__swatch { width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.5); }
 
-/* How it works: terminal addresses */
-
-.poster { aspect-ratio: auto; }
-.addresses { list-style: none; padding: 0; margin-top: 0.75rem; display: grid; gap: 0.9rem; }
-.addresses li { display: grid; gap: 0.1rem; }
-.addresses span { font-weight: 700; font-size: 1rem; }
-.addresses code { font-size: 0.8rem; color: var(--teal); overflow-wrap: anywhere; }
 
 /* Dashboard illustration */
 

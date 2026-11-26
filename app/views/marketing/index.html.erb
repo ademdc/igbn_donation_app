@@ -39,17 +39,35 @@
         <% end %>
       </ol>
 
-      <div class="poster">
-        <p class="poster__title"><%= t("marketing.how.addresses") %></p>
-        <ul class="addresses">
-          <% { "eingang" => :main, "empfang" => :reception, "cafe" => :cafe }.each do |slug, label| %>
-            <li>
-              <span><%= t("marketing.how.address_labels.#{label}") %></span>
-              <code><%= slug %>.demo.<%= AppDomain.host %></code>
-            </li>
-          <% end %>
-        </ul>
-      </div>
+      <%
+        fee = Account::BASE_PRICE_CENTS * 12 / 100
+        donated = 300
+        share = (donated * 100.0 / fee).round(1)
+      %>
+      <%# The guarantee as a picture: donations fall short of the fee, we refund the gap %>
+      <figure class="guarantee" data-guarantee style="--donated: <%= share %>%">
+        <p class="guarantee__badge">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#12302d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <%= t("marketing.pricing.guarantee_title") %>
+        </p>
+        <h3 class="guarantee__headline"><%= t("marketing.how.guarantee.headline") %></h3>
+
+        <div class="guarantee__row">
+          <p class="guarantee__label"><span><%= t("marketing.how.guarantee.fee") %></span><strong><%= money(fee, "EUR", precision: 0) %></strong></p>
+          <div class="guarantee__track"><span class="guarantee__fee"></span></div>
+        </div>
+
+        <div class="guarantee__row">
+          <p class="guarantee__label"><span><%= t("marketing.how.guarantee.donations") %></span><strong><%= money(donated, "EUR", precision: 0) %></strong></p>
+          <div class="guarantee__track">
+            <span class="guarantee__donated"></span>
+            <span class="guarantee__gap"></span>
+          </div>
+        </div>
+
+        <p class="guarantee__refund"><%= t("marketing.how.guarantee.refund", amount: money(fee - donated, "EUR", precision: 0)) %></p>
+        <figcaption class="guarantee__note"><%= t("marketing.how.guarantee.note") %></figcaption>
+      </figure>
     </div>
   </div>
 </section>

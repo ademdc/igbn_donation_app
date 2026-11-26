@@ -39,7 +39,12 @@ en:
           text: "In your user account, connect your bank account for payments and your card reader."
         - title: "Set up the tablet"
           text: "Open the terminal's address on the tablet, and you're ready for donations."
-      addresses: "One address per terminal"
+      guarantee:
+        headline: "No risk for you"
+        fee: "Yearly fee"
+        donations: "Donations in the year"
+        refund: "We refund you %{amount}"
+        note: "If donations don't cover the yearly fee, we refund the difference."
       address_labels: { main: "Main entrance", reception: "Reception", cafe: "Café" }
     stats:
       title: "Every donation at a glance"

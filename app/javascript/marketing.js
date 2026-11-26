@@ -40,6 +40,19 @@ document.querySelectorAll("[data-pay-demo]").forEach((card) => {
   })
 })
 
+// How it works: the guarantee bars fill in once the card scrolls into view.
+document.querySelectorAll("[data-guarantee]").forEach((card) => {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+  card.classList.add("will-animate")
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return
+    card.classList.add("is-visible")
+    observer.disconnect()
+  }, { threshold: 0.5 })
+  observer.observe(card)
+})
+
 // Signup: suggest the address from the name and check availability while typing.
 function slugify(value) {
   return value
