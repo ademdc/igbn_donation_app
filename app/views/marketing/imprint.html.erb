@@ -13,7 +13,10 @@
     </address>
 
     <h2><%= t("marketing.imprint.contact") %></h2>
-    <p><%= t("marketing.imprint.email") %>: <%= mail_to Rails.configuration.x.contact_email %></p>
+    <p>
+      <%= t("marketing.imprint.email") %>: <%= mail_to Rails.configuration.x.contact_email %><br>
+      <%= t("marketing.imprint.phone") %>: <%= phone_link Rails.configuration.x.contact_phone %>
+    </p>
 
     <h2><%= t("marketing.imprint.director") %></h2>
     <p><%= company[:director] %></p>

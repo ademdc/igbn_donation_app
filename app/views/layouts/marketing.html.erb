@@ -46,12 +46,16 @@
           <p class="wordmark wordmark--small"><span class="wordmark__dot" aria-hidden="true"></span><%= brand_name.downcase %></p>
           <p class="site-footer__tagline"><%= t("marketing.footer.tagline") %></p>
         </div>
+        <div class="site-footer__contact">
+          <p class="site-footer__heading"><%= t("marketing.footer.contact") %></p>
+          <%= mail_to Rails.configuration.x.contact_email %>
+          <%= phone_link Rails.configuration.x.contact_phone %>
+        </div>
         <nav aria-label="Footer">
           <%= link_to t("marketing.nav.login"), marketing_login_path(locale: I18n.locale) %>
           <%= link_to t("marketing.footer.imprint"), marketing_imprint_path(locale: I18n.locale) %>
           <%= link_to t("marketing.footer.privacy"), marketing_privacy_path(locale: I18n.locale) %>
           <%= link_to t("marketing.footer.terms"), marketing_terms_path(locale: I18n.locale) %>
-          <%= mail_to Rails.configuration.x.contact_email, t("marketing.footer.contact") %>
         </nav>
       </div>
     </footer>

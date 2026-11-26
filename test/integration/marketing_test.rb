@@ -40,6 +40,15 @@ class MarketingTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "the footer and the imprint show the contact email and phone" do
+    get "/bs"
+    assert_select ".site-footer__contact a[href=?]", "mailto:#{Rails.configuration.x.contact_email}"
+    assert_select ".site-footer__contact a[href=?]", "tel:+491605672837", "+49 160 567 2837"
+
+    get "/de/impressum"
+    assert_select ".legal a[href=?]", "tel:+491605672837"
+  end
+
   test "the imprint names the company, in every language, with no placeholders left" do
     { "de" => "Geschäftsführung", "en" => "Director", "bs" => "Direktor" }.each do |locale, label|
       get "/#{locale}/impressum"

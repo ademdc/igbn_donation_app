@@ -9,6 +9,11 @@ module ApplicationHelper
     CURRENCY_SYMBOLS.fetch(currency, "#{currency} ")
   end
 
+  # A tap-to-call link; the href keeps only the + and digits
+  def phone_link(number, **options)
+    link_to number, "tel:#{number.gsub(/[^\d+]/, "")}", **options
+  end
+
   def money(amount, currency, precision: 2)
     number_to_currency(amount, unit: currency_symbol(currency), format: "%u%n", precision: precision, strip_insignificant_zeros: false)
   end

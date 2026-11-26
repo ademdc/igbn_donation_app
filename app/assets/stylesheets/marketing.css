@@ -740,6 +740,25 @@ body.marketing {
   max-width: 34ch;
 }
 
+.site-footer__contact {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+.site-footer__heading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--saffron);
+}
+.site-footer__contact a {
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.site-footer__contact a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
 .site-footer nav {
   display: flex;
   flex-wrap: wrap;

@@ -27,7 +27,8 @@ module DonationApp
     config.i18n.default_locale = :de
 
     config.x.brand_name = ENV.fetch("BRAND_NAME", "Digital Donation")
-    config.x.contact_email = ENV.fetch("CONTACT_EMAIL", "hello@#{ENV.fetch("APP_DOMAIN", "example.com")}")
+    config.x.contact_email = ENV.fetch("CONTACT_EMAIL", "info@everline.io")
+    config.x.contact_phone = ENV.fetch("CONTACT_PHONE", "+49 160 567 2837")
     config.x.mail_from = ENV.fetch("MAIL_FROM", "#{config.x.brand_name} <#{config.x.contact_email}>")
 
     # Where notices for the people running the service go (e.g. bank transfers to confirm)

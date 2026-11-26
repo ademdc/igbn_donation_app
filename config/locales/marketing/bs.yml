@@ -113,6 +113,7 @@ bs:
     imprint:
       contact: "Kontakt"
       email: "Email"
+      phone: "Telefon"
       representative: "Zastupa"
       director: "Direktor"
       register: "Registarski podaci"
