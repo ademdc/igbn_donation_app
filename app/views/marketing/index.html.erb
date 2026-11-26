@@ -6,7 +6,9 @@
 
 <section class="hero">
   <picture class="hero__photo">
-    <source media="(min-width: 761px)" srcset="<%= image_path("hero-desktop.webp") %>">
+    <%# The kiosk screen in the photo shows the heading in the page's language %>
+    <source media="(min-width: 761px)" sizes="100vw"
+            srcset="<%= image_path("hero-#{I18n.locale}-1600.webp") %> 1600w, <%= image_path("hero-#{I18n.locale}-2400.webp") %> 2400w">
     <%= image_tag "hero-mobile.webp", srcset: { image_path("hero-mobile-small.webp") => "760w", image_path("hero-mobile.webp") => "1218w" }, sizes: "100vw",
           alt: "", width: 1218, height: 1292, fetchpriority: "high" %>
   </picture>
