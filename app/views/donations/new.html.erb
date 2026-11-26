@@ -103,17 +103,23 @@
     <% end %>
   </section>
 
-  <% if @recent_donations.present? %>
-    <section class="kiosk__card kiosk__recent">
-      <h2><%= t("terminal.recent_donations") %></h2>
-      <ul>
-        <% @recent_donations.each do |donation| %>
-          <li>
-            <span><%= donation.donor_name.presence || t("terminal.anonymous") %></span>
-            <strong><%= money(donation.amount, donation.currency) %></strong>
-          </li>
-        <% end %>
-      </ul>
-    </section>
+  <% if @recent_donations %>
+    <%# A toggle, so donors can check their gift went through without the list taking up the screen %>
+    <details class="kiosk__recent">
+      <summary><%= t("terminal.recent_donations") %></summary>
+      <% if @recent_donations.any? %>
+        <ul>
+          <% @recent_donations.each do |donation| %>
+            <% at = donation.created_at.in_time_zone(@account.time_zone) %>
+            <li>
+              <time datetime="<%= at.iso8601 %>"><%= at.to_date == Time.current.in_time_zone(@account.time_zone).to_date ? t("terminal.today") : l(at.to_date, format: :short) %>, <%= at.strftime("%H:%M") %></time>
+              <strong><%= money(donation.amount, donation.currency) %></strong>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p><%= t("terminal.no_recent_donations") %></p>
+      <% end %>
+    </details>
   <% end %>
 </div>

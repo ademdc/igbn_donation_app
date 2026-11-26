@@ -159,18 +159,33 @@ class TerminalPageTest < ActionDispatch::IntegrationTest
     assert_equal({ "online" => true, "state" => "IDLE" }, response.parsed_body)
   end
 
-  test "recent donations only show when turned on, and never test ones" do
-    live = create_terminal(@account, slug: "live", connection: sumup_connection(@account), provider_reader_id: "rdr_1")
-    @account.donations.create!(amount: 5, terminal: live, status: "successful", donor_name: "Real")
-    @account.donations.create!(amount: 5, terminal: @terminal, status: "successful", donor_name: "Fake")
+  test "the latest donations of this terminal show behind a toggle, with amount and time but no names" do
+    connection = sumup_connection(@account)
+    live = create_terminal(@account, slug: "live", connection: connection, provider_reader_id: "rdr_1")
+    other = create_terminal(@account, slug: "other", connection: connection, provider_reader_id: "rdr_2")
+    live.donations.create!(account: @account, amount: 7, status: "successful", donor_name: "Amina")
+    other.donations.create!(account: @account, amount: 9, status: "successful")
+    live.donations.create!(account: @account, amount: 3, status: "failed")
 
+    host! live.hostname
+    get "/"
+    assert_select "details.kiosk__recent summary"
+    assert_select ".kiosk__recent li", 1
+    assert_select ".kiosk__recent li strong", /7/
+    assert_select ".kiosk__recent li time"
+    assert_no_match(/Amina/, css_select(".kiosk__recent").text)
+  end
+
+  test "the latest donations can be turned off and never include test ones" do
+    @terminal.donations.create!(account: @account, amount: 5, status: "successful", test: true)
+
+    get "/"
+    assert_select ".kiosk__recent li", 0
+    assert_select ".kiosk__recent p"
+
+    @account.update!(show_recent_donations: false)
     get "/"
     assert_select ".kiosk__recent", 0
-
-    @account.update!(show_recent_donations: true)
-    get "/"
-    assert_select ".kiosk__recent li", 1
-    assert_select ".kiosk__recent", /Real/
   end
 
   test "unknown hosts are not found" do

@@ -168,7 +168,7 @@ bs:
       currency_hint: "Mora odgovarati vašem trgovačkom računu."
       allow_custom_amount: "Dozvoli vlastiti iznos"
       collect_donor_details: "Pitaj za ime i email (opcionalno za donatore)"
-      show_recent_donations: "Prikaži posljednje donacije s imenima na terminalu"
+      show_recent_donations: "Prikaži posljednjih 5 donacija (iznos i vrijeme) na terminalu, iza dugmeta"
       general: "Općenito"
       languages: "Jezici terminala (prvi je zadani)"
       time_zone: "Vremenska zona"

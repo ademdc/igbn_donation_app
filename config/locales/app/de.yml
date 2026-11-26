@@ -172,7 +172,7 @@ de:
       currency_hint: "Muss zu Ihrem Händlerkonto passen."
       allow_custom_amount: "Eigenen Betrag erlauben"
       collect_donor_details: "Nach Name und E-Mail fragen (optional für Spender)"
-      show_recent_donations: "Letzte Spenden mit Namen auf dem Terminal zeigen"
+      show_recent_donations: "Letzte 5 Spenden (Betrag und Uhrzeit) auf dem Terminal hinter einer Schaltfläche zeigen"
       general: "Allgemein"
       languages: "Sprachen des Terminals (die erste ist die Standardsprache)"
       time_zone: "Zeitzone"

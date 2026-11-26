@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_11_06_170000) do
+ActiveRecord::Schema[7.1].define(version: 2026_11_26_170000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -24,7 +24,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_06_170000) do
     t.decimal "preset_amounts", default: ["5.0", "10.0", "20.0"], null: false, array: true
     t.boolean "allow_custom_amount", default: true, null: false
     t.boolean "collect_donor_details", default: true, null: false
-    t.boolean "show_recent_donations", default: false, null: false
+    t.boolean "show_recent_donations", default: true, null: false
     t.string "primary_color", default: "#23716b", null: false
     t.string "accent_color", default: "#e8a23a", null: false
     t.string "background_color", default: "#12302d", null: false

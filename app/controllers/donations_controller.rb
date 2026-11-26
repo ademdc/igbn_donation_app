@@ -7,7 +7,7 @@ class DonationsController < ApplicationController
   before_action :require_open_terminal, only: :create
 
   def new
-    @recent_donations = @account.donations.successful.live.recent.limit(5) if @account.show_recent_donations?
+    @recent_donations = @terminal.donations.successful.live.recent.limit(5) if @account.show_recent_donations?
   end
 
   def create

@@ -155,7 +155,7 @@ en:
       currency_hint: "Must match your merchant account."
       allow_custom_amount: "Allow a custom amount"
       collect_donor_details: "Ask for name and email (optional for donors)"
-      show_recent_donations: "Show latest donations with names on the terminal"
+      show_recent_donations: "Show the last 5 donations (amount and time) on the terminal, behind a button"
       general: "General"
       languages: "Terminal languages (the first is the default)"
       time_zone: "Time zone"
