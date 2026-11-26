@@ -1,8 +1,8 @@
 bs:
   marketing:
     meta:
-      title: "Donacije karticom za džamije i džemate"
-      description: "Terminal za donacije u vašem džematu: izaberite iznos, prislonite karticu, gotovo. S vlastitim logom, bojama i pregledom svih donacija. Novac ide direktno vama."
+      title: "Donacije karticom za udruženja i organizacije"
+      description: "Terminal za donacije za vašu organizaciju: izaberite iznos, prislonite karticu, gotovo. S vlastitim logom, bojama i pregledom svih donacija. Novac ide direktno vama."
     nav:
       skip: "Preskoči na sadržaj"
       how: "Kako radi"
@@ -12,14 +12,14 @@ bs:
       login: "Prijava"
       cta: "Isprobajte besplatno"
     hero:
-      title: "Donacije karticom, direktno u vašem džematu."
-      lead: "Tablet na ulazu, kartični čitač pored njega. Džematlije izaberu iznos i prislone karticu. Novac ide direktno na vaš račun, nikad preko nas."
+      title: "Donacije karticom, direktno kod vas."
+      lead: "Tablet na ulazu, kartični čitač pored njega. Donatori izaberu iznos i prislone karticu. Novac ide direktno na vaš račun, nikad preko nas."
       cta: "Isprobajte besplatno"
       note: "30 dana besplatno, kreditna kartica nije potrebna."
     demo:
       label: "Primjer terminala za donacije"
       header: "Digitalna donacija"
-      subheader: "Za izgradnju naše nove džamije"
+      subheader: "Za naš novi projekat"
       custom: "Drugi iznos"
       donate: "Donirajte sada"
       colors: "Vaše boje"
@@ -31,13 +31,13 @@ bs:
         - title: "Otvorite račun"
           text: "Dobijate vlastitu adresu i prvi terminal u testnom načinu, pa odmah vidite kako sve izgleda."
         - title: "Uredite terminal"
-          text: "Logo, boje, naslov, podnaslov i iznose birate sami, na svakom jeziku vašeg džemata."
+          text: "Logo, boje, naslov, podnaslov i iznose birate sami, na svakom jeziku vaših donatora."
         - title: "Povežite pružatelja plaćanja"
           text: "Unesite pristupne podatke svog pružatelja i uparite kartični čitač. Uputstvo za SumUp nalazi se na kontrolnoj ploči."
         - title: "Postavite tablet"
           text: "Otvorite adresu terminala na tabletu ili ekranu. Svaki kartični čitač dobija vlastitu adresu."
       addresses: "Jedna adresa po terminalu"
-      address_labels: { main: "Glavni ulaz", women: "Ženski dio", cafe: "Kafić" }
+      address_labels: { main: "Glavni ulaz", reception: "Recepcija", cafe: "Kafić" }
     stats:
       title: "Sve donacije na jednom mjestu"
       text: "Na kontrolnoj ploči vidite šta je stiglo danas, ovog mjeseca i ukupno, te koliko doprinosi svaki terminal."
@@ -48,19 +48,19 @@ bs:
         - "Testna plaćanja se nikad ne računaju kao prihod"
       mock_label: "Zadnjih 30 dana"
     benefits:
-      title: "Napravljeno za džemat, ne za kancelariju"
+      title: "Napravljeno za vaše donatore, ne za kancelariju"
       items:
         - title: "Novac ide direktno vama"
           text: "Plaćanja idu preko vašeg vlastitog trgovačkog računa. Vašeg novca se nikad ne dotičemo."
         - title: "Vaš pružatelj, vaši ključevi"
           text: "Povezujete vlastiti račun. Vaši API ključevi čuvaju se šifrirano i više se nikad ne prikazuju."
-        - title: "Izgleda kao vaš džemat"
+        - title: "Izgleda kao vaša organizacija"
           text: "Logo, boje, pozadinska slika i tekstovi. Donatori vide vaše ime, a ne naše."
         - title: "Onoliko terminala koliko vam treba"
-          text: "Ulaz, ženski dio, kafić: svaki terminal ima vlastitu adresu i vlastiti kartični čitač."
+          text: "Ulaz, recepcija, kafić: svaki terminal ima vlastitu adresu i vlastiti kartični čitač."
     pricing:
-      title: "Jednostavne cijene za svaki džemat"
-      plan: "Džemat"
+      title: "Jednostavne cijene za svaku organizaciju"
+      plan: "Organizacija"
       price: "35 €"
       per: "mjesečno, plaćanje godišnje (420 € godišnje)"
       includes:
@@ -93,7 +93,7 @@ bs:
         - q: "Jesu li naši API ključevi sigurni?"
           a: "Čuvaju se šifrirano i nakon unosa se više nikad ne prikazuju, čak ni na kontrolnoj ploči."
         - q: "Dobijaju li donatori potvrdu?"
-          a: "Ko ostavi email adresu, automatski dobija potvrdu u ime vašeg džemata. Ona ne zamjenjuje službenu potvrdu o donaciji za poreske svrhe."
+          a: "Ko ostavi email adresu, automatski dobija potvrdu u ime vaše organizacije. Ona ne zamjenjuje službenu potvrdu o donaciji za poreske svrhe."
         - q: "Može li se prikazati više jezika?"
           a: "Da. Terminal postoji na njemačkom, bosanskom i engleskom, a svoje tekstove unosite za svaki jezik posebno."
     imprint:
@@ -107,7 +107,7 @@ bs:
       pdv: "PDV broj"
       country: "Bosna i Hercegovina"
     footer:
-      tagline: "Donacije karticom za džamije i džemate."
+      tagline: "Donacije karticom za udruženja i organizacije."
       imprint: "Impresum"
       privacy: "Privatnost"
       terms: "Uslovi"
@@ -121,7 +121,7 @@ bs:
         - title: "Zapišite kod trgovca"
           text: "Kod trgovca nalazi se u vašem SumUp računu i izgleda ovako: MK01A8C2."
         - title: "Napravite affiliate ključ"
-          text: "U istom Toolkitu otvorite Affiliate Keys. Unesite identifikator aplikacije, npr. org.vas-dzemat.donacije, i izaberite Add. SumUp traži ovaj ključ za plaćanja preko čitača."
+          text: "U istom Toolkitu otvorite Affiliate Keys. Unesite identifikator aplikacije, npr. org.vasa-organizacija.donacije, i izaberite Add. SumUp traži ovaj ključ za plaćanja preko čitača."
         - title: "Unesite pristupne podatke"
           text: "Unesite sve na kontrolnoj ploči pod Plaćanja. Odmah to provjeravamo kod SumUp-a."
         - title: "Uparite Solo čitač"
@@ -135,14 +135,14 @@ bs:
         - "30 dana besplatno, kreditna kartica nije potrebna"
         - "Terminal odmah isprobajte u testnom načinu"
         - "Pružatelja plaćanja povežite kad budete spremni"
-      organisation: "Vaš džemat"
+      organisation: "Vaša organizacija"
       you: "Vaša prijava"
       submit: "Otvori račun"
       subdomain_hint: "Ovo je adresa vaše kontrolne ploče."
-      terms_html: "Imam najmanje 18 godina i ovlašten/a sam zastupati džemat. Prihvatam %{terms} i pročitao/la sam %{privacy}."
+      terms_html: "Imam najmanje 18 godina i ovlašten/a sam zastupati organizaciju. Prihvatam %{terms} i pročitao/la sam %{privacy}."
       terms_link: "uslove"
       fields:
-        organisation_name: "Naziv džemata"
+        organisation_name: "Naziv organizacije"
         subdomain: "Vaša adresa"
     account_lookups:
       title: "Prijava"

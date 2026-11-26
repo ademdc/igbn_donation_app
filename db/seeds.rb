@@ -10,12 +10,12 @@ end
 Account.find_by(subdomain: "demo")&.destroy!
 
 account = Account.create!(
-  name: "Džemat Demo", subdomain: "demo", show_recent_donations: true, paid_until: 8.months.from_now, extra_terminals: 2, preset_amounts: [5, 10, 20, 50],
+  name: "Demo e.V.", subdomain: "demo", show_recent_donations: true, paid_until: 8.months.from_now, extra_terminals: 2, preset_amounts: [5, 10, 20, 50],
   terminal_copy: {
-    "de" => { "title" => "Spenden Sie für unsere Moschee", "subtitle" => "Jede Spende hilft unserer Gemeinde." },
-    "bs" => { "title" => "Donirajte za našu džamiju", "subtitle" => "Svaka donacija pomaže našem džematu." }
+    "de" => { "title" => "Spenden Sie für unser Projekt", "subtitle" => "Jede Spende hilft." },
+    "bs" => { "title" => "Donirajte za naš projekat", "subtitle" => "Svaka donacija pomaže." }
   },
-  receipt_footer: "Džemat Demo\nMusterstraße 1, 90441 Nürnberg"
+  receipt_footer: "Demo e.V.\nMusterstraße 1, 90441 Nürnberg"
 )
 account.users.create!(name: "Amina", email: "owner@demo.test", password: "demo-password-1", locale: "de")
 
@@ -32,8 +32,8 @@ names = ["Emina H.", "Tarik S.", nil, "Lejla M.", nil, "Haris K.", nil]
 random = Random.new(42)
 (0..89).each do |days_ago|
   date = days_ago.days.ago
-  # Friday prayers bring in most of the week's donations
-  count = date.friday? ? random.rand(12..22) : random.rand(0..4)
+  # Weekends bring in most of the week's donations
+  count = date.on_weekend? ? random.rand(12..22) : random.rand(0..4)
   count.times do
     account.donations.create!(
       amount: [5, 5, 10, 10, 20, 50, 7.5, 100].sample(random: random), terminal: [entrance, entrance, cafe].sample(random: random),

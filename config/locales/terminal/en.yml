@@ -2,7 +2,7 @@ en:
   terminal:
     defaults:
       title: "Digital donation"
-      subtitle: "Thank you for supporting our community."
+      subtitle: "Thank you for supporting our work."
       thank_you: "Thank you!"
     select_amount: "Choose an amount"
     custom_amount: "Or enter your own amount"

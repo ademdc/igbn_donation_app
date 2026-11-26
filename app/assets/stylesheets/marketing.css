@@ -414,7 +414,7 @@ body.marketing {
   max-width: 48ch;
 }
 
-/* The printed poster that hangs at the mosque entrance */
+/* The printed poster that hangs at the entrance */
 
 .poster {
   justify-self: center;
@@ -430,7 +430,7 @@ body.marketing {
   flex-direction: column;
 }
 
-.poster__mosque {
+.poster__title {
   font-size: 0.85rem;
   color: var(--ink-soft);
 }
@@ -746,7 +746,7 @@ body.marketing {
   html { scroll-behavior: auto; }
 }
 
-/* Find my mosque */
+/* Find my organisation */
 
 .lookup-notice {
   padding: 0.85rem 1rem;
@@ -949,7 +949,7 @@ body.marketing {
   .subdomain-input__suffix { padding: 0 0.5rem; font-size: 0.9rem; }
 }
 
-/* Screen in the mosque */
+/* Screen on site */
 
 .screen {
   padding-block: var(--section-space) 0;

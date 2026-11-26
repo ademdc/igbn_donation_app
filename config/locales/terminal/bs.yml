@@ -2,7 +2,7 @@ bs:
   terminal:
     defaults:
       title: "Digitalna donacija"
-      subtitle: "Hvala vam što podržavate naš džemat."
+      subtitle: "Hvala vam što podržavate naš rad."
       thank_you: "Hvala vam!"
     select_amount: "Izaberite iznos donacije"
     custom_amount: "Ili unesite svoj iznos"

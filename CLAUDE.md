@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A multi-tenant SaaS for card donations: communities sign up, connect a payment provider and run donation terminals on tablets next to their card readers. It's the SaaS version of the single-tenant IGBN app, which stays on Heroku on `main`. **This branch deploys to Fly.io with a Neon database. Never push it to the `heroku` remote.** See SETUP.md.
+A multi-tenant SaaS for card donations: organisations sign up, connect a payment provider and run donation terminals on tablets next to their card readers. It's the SaaS version of the single-tenant IGBN app, which stays on Heroku on `main`. **This branch deploys to Fly.io with a Neon database. Never push it to the `heroku` remote.** See SETUP.md.
 
 The design and tenancy follow the Hutba translation app (`../igbd-translations-app`, hutba.app, locally on port 3020).
 

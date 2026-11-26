@@ -19,7 +19,7 @@ en:
   activemodel:
     attributes:
       signup:
-        organisation_name: "Community name"
+        organisation_name: "Organisation name"
         subdomain: "Address"
   app:
     save: "Save"
@@ -160,7 +160,7 @@ en:
       languages: "Terminal languages (the first is the default)"
       time_zone: "Time zone"
       receipt_footer: "Footer of the donation confirmation"
-      receipt_hint: "For example your community's name and address."
+      receipt_hint: "For example your organisation's name and address."
     payments:
       lead: "Payments run through your own account with the provider. Connect it here."
       connected: "%{provider} is connected."

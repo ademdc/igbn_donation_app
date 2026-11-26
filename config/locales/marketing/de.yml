@@ -1,8 +1,8 @@
 de:
   marketing:
     meta:
-      title: "Kartenspenden für Moscheen und Gemeinden"
-      description: "Ein Spendenterminal für Ihre Gemeinde: Betrag wählen, Karte vorhalten, fertig. Mit eigenem Logo, eigenen Farben und Übersicht über alle Spenden. Das Geld geht direkt an Sie."
+      title: "Kartenspenden für Vereine und Organisationen"
+      description: "Ein Spendenterminal für Ihre Organisation: Betrag wählen, Karte vorhalten, fertig. Mit eigenem Logo, eigenen Farben und Übersicht über alle Spenden. Das Geld geht direkt an Sie."
     nav:
       skip: "Zum Inhalt springen"
       how: "So funktioniert's"
@@ -12,14 +12,14 @@ de:
       login: "Anmelden"
       cta: "Kostenlos testen"
     hero:
-      title: "Spenden per Karte, direkt in Ihrer Gemeinde."
-      lead: "Ein Tablet am Eingang, ein Kartenleser daneben. Die Gemeinde wählt einen Betrag und hält die Karte hin. Das Geld geht direkt auf Ihr Konto, ohne Umweg über uns."
+      title: "Spenden per Karte, direkt bei Ihnen vor Ort."
+      lead: "Ein Tablet am Eingang, ein Kartenleser daneben. Spender wählen einen Betrag und halten die Karte hin. Das Geld geht direkt auf Ihr Konto, ohne Umweg über uns."
       cta: "Kostenlos testen"
       note: "30 Tage kostenlos, keine Kreditkarte nötig."
     demo:
       label: "Beispiel eines Spendenterminals"
       header: "Digitale Spende"
-      subheader: "Für den Bau unserer neuen Moschee"
+      subheader: "Für unser neues Bauprojekt"
       custom: "Eigener Betrag"
       donate: "Jetzt spenden"
       colors: "Ihre Farben"
@@ -31,13 +31,13 @@ de:
         - title: "Konto anlegen"
           text: "Sie erhalten eine eigene Adresse und ein erstes Terminal im Testmodus. So sehen Sie sofort, wie alles aussieht."
         - title: "Terminal gestalten"
-          text: "Logo, Farben, Überschrift, Unterzeile und Beträge legen Sie selbst fest, in jeder Sprache Ihrer Gemeinde."
+          text: "Logo, Farben, Überschrift, Unterzeile und Beträge legen Sie selbst fest, in jeder Sprache Ihrer Spender."
         - title: "Zahlungsanbieter verbinden"
           text: "Tragen Sie die Zugangsdaten Ihres Anbieters ein und koppeln Sie den Kartenleser. Die Anleitung für SumUp finden Sie im Dashboard."
         - title: "Tablet aufstellen"
           text: "Öffnen Sie die Adresse des Terminals auf einem Tablet oder Bildschirm. Jeder Kartenleser bekommt seine eigene Adresse."
       addresses: "Eine Adresse pro Terminal"
-      address_labels: { main: "Haupteingang", women: "Frauenbereich", cafe: "Café" }
+      address_labels: { main: "Haupteingang", reception: "Empfang", cafe: "Café" }
     stats:
       title: "Alle Spenden auf einen Blick"
       text: "Im Dashboard sehen Sie, was heute, diesen Monat und insgesamt eingegangen ist, und welches Terminal wie viel beiträgt."
@@ -48,19 +48,19 @@ de:
         - "Testzahlungen zählen nie zu den Einnahmen"
       mock_label: "Letzte 30 Tage"
     benefits:
-      title: "Gemacht für die Gemeinde, nicht fürs Büro"
+      title: "Gemacht für Ihre Spender, nicht fürs Büro"
       items:
         - title: "Das Geld geht direkt an Sie"
           text: "Zahlungen laufen über Ihr eigenes Händlerkonto. Wir berühren Ihr Geld nie."
         - title: "Ihr Anbieter, Ihre Schlüssel"
           text: "Sie verbinden Ihr eigenes Konto. Ihre API-Schlüssel werden verschlüsselt gespeichert und nie wieder angezeigt."
-        - title: "Sieht aus wie Ihre Gemeinde"
+        - title: "Sieht aus wie Ihre Organisation"
           text: "Logo, Farben, Hintergrundbild und Texte. Spender sehen Ihren Namen, nicht unseren."
         - title: "So viele Terminals, wie Sie brauchen"
-          text: "Eingang, Frauenbereich, Café: Jedes Terminal hat seine eigene Adresse und seinen eigenen Kartenleser."
+          text: "Eingang, Empfang, Café: Jedes Terminal hat seine eigene Adresse und seinen eigenen Kartenleser."
     pricing:
-      title: "Einfache Preise für jede Gemeinde"
-      plan: "Gemeinde"
+      title: "Einfache Preise für jede Organisation"
+      plan: "Organisation"
       price: "35 €"
       per: "pro Monat, jährlich abgerechnet (420 € im Jahr)"
       includes:
@@ -93,7 +93,7 @@ de:
         - q: "Sind unsere API-Schlüssel sicher?"
           a: "Sie werden verschlüsselt gespeichert und nach dem Eintragen nie wieder angezeigt, auch nicht im Dashboard."
         - q: "Bekommen Spender eine Bestätigung?"
-          a: "Wer seine E-Mail-Adresse angibt, erhält automatisch eine Bestätigung im Namen Ihrer Gemeinde. Sie ersetzt keine Zuwendungsbestätigung für das Finanzamt."
+          a: "Wer seine E-Mail-Adresse angibt, erhält automatisch eine Bestätigung im Namen Ihrer Organisation. Sie ersetzt keine Zuwendungsbestätigung für das Finanzamt."
         - q: "Können mehrere Sprachen angezeigt werden?"
           a: "Ja. Das Terminal gibt es auf Deutsch, Bosnisch und Englisch, und Ihre Texte tragen Sie für jede Sprache einzeln ein."
     imprint:
@@ -107,7 +107,7 @@ de:
       pdv: "Umsatzsteuernummer (PDV, Bosnien und Herzegowina)"
       country: "Bosnien und Herzegowina"
     footer:
-      tagline: "Kartenspenden für Moscheen und Gemeinden."
+      tagline: "Kartenspenden für Vereine und Organisationen."
       imprint: "Impressum"
       privacy: "Datenschutz"
       terms: "AGB"
@@ -121,7 +121,7 @@ de:
         - title: "Händlercode notieren"
           text: "Ihr Händlercode steht in Ihrem SumUp-Konto und sieht zum Beispiel so aus: MK01A8C2."
         - title: "Affiliate-Schlüssel erstellen"
-          text: "Im selben Toolkit öffnen Sie „Affiliate Keys“. Tragen Sie eine Anwendungskennung ein, zum Beispiel org.ihre-gemeinde.spenden, und wählen Sie „Add“. SumUp verlangt diesen Schlüssel für Zahlungen über Kartenleser."
+          text: "Im selben Toolkit öffnen Sie „Affiliate Keys“. Tragen Sie eine Anwendungskennung ein, zum Beispiel org.ihre-organisation.spenden, und wählen Sie „Add“. SumUp verlangt diesen Schlüssel für Zahlungen über Kartenleser."
         - title: "Zugangsdaten eintragen"
           text: "Tragen Sie alles im Dashboard unter „Zahlungen“ ein. Wir prüfen die Daten direkt bei SumUp."
         - title: "Solo-Leser koppeln"
@@ -135,17 +135,17 @@ de:
         - "30 Tage kostenlos, keine Kreditkarte nötig"
         - "Terminal sofort im Testmodus ausprobieren"
         - "Zahlungsanbieter verbinden, wenn Sie so weit sind"
-      organisation: "Ihre Gemeinde"
+      organisation: "Ihre Organisation"
       you: "Ihre Zugangsdaten"
       submit: "Konto anlegen"
       subdomain_hint: "Unter dieser Adresse erreichen Sie Ihr Dashboard."
-      terms_html: "Ich bin mindestens 18 Jahre alt und berechtigt, die Gemeinde zu vertreten. Ich akzeptiere die %{terms} und habe die %{privacy} gelesen."
+      terms_html: "Ich bin mindestens 18 Jahre alt und berechtigt, die Organisation zu vertreten. Ich akzeptiere die %{terms} und habe die %{privacy} gelesen."
       terms_link: "AGB"
       fields:
-        organisation_name: "Name der Gemeinde"
+        organisation_name: "Name der Organisation"
         subdomain: "Ihre Adresse"
     account_lookups:
       title: "Anmelden"
-      lead: "Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen den Anmeldelink Ihrer Gemeinde."
+      lead: "Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen den Anmeldelink Ihrer Organisation."
       submit: "Link senden"
       sent: "Wenn wir ein Konto zu dieser Adresse kennen, ist der Anmeldelink unterwegs."

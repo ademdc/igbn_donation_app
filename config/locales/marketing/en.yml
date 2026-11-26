@@ -1,8 +1,8 @@
 en:
   marketing:
     meta:
-      title: "Card donations for mosques and communities"
-      description: "A donation terminal for your community: choose an amount, tap the card, done. With your own logo, colours and an overview of every donation. The money goes straight to you."
+      title: "Card donations for charities and organisations"
+      description: "A donation terminal for your organisation: choose an amount, tap the card, done. With your own logo, colours and an overview of every donation. The money goes straight to you."
     nav:
       skip: "Skip to content"
       how: "How it works"
@@ -12,14 +12,14 @@ en:
       login: "Log in"
       cta: "Try it free"
     hero:
-      title: "Card donations, right in your community."
+      title: "Card donations, right where your donors are."
       lead: "A tablet at the entrance, a card reader beside it. People choose an amount and tap their card. The money goes straight to your account, never through us."
       cta: "Try it free"
       note: "30 days free, no credit card needed."
     demo:
       label: "Example of a donation terminal"
       header: "Digital donation"
-      subheader: "For our new mosque building"
+      subheader: "For our new building project"
       custom: "Other amount"
       donate: "Donate now"
       colors: "Your colours"
@@ -31,13 +31,13 @@ en:
         - title: "Create your account"
           text: "You get your own address and a first terminal in test mode, so you can see how everything looks right away."
         - title: "Design your terminal"
-          text: "Set the logo, colours, header, subheader and amounts yourself, in every language your community speaks."
+          text: "Set the logo, colours, header, subheader and amounts yourself, in every language your donors speak."
         - title: "Connect your payment provider"
           text: "Enter your provider's credentials and pair the card reader. You'll find the SumUp guide in your dashboard."
         - title: "Set up the tablet"
           text: "Open the terminal's address on a tablet or screen. Each card reader gets its own address."
       addresses: "One address per terminal"
-      address_labels: { main: "Main entrance", women: "Women's area", cafe: "Café" }
+      address_labels: { main: "Main entrance", reception: "Reception", cafe: "Café" }
     stats:
       title: "Every donation at a glance"
       text: "Your dashboard shows what came in today, this month and in total, and how much each terminal contributes."
@@ -48,19 +48,19 @@ en:
         - "Test payments never count as income"
       mock_label: "Last 30 days"
     benefits:
-      title: "Made for the community, not the office"
+      title: "Made for your donors, not the office"
       items:
         - title: "The money goes straight to you"
           text: "Payments run through your own merchant account. We never touch your money."
         - title: "Your provider, your keys"
           text: "You connect your own account. Your API keys are stored encrypted and never shown again."
-        - title: "Looks like your community"
+        - title: "Looks like your organisation"
           text: "Logo, colours, background image and wording. Donors see your name, not ours."
         - title: "As many terminals as you need"
-          text: "Entrance, women's area, café: each terminal has its own address and its own card reader."
+          text: "Entrance, reception, café: each terminal has its own address and its own card reader."
     pricing:
-      title: "Simple pricing for every community"
-      plan: "Community"
+      title: "Simple pricing for every organisation"
+      plan: "Organisation"
       price: "€35"
       per: "per month, billed yearly (€420 a year)"
       includes:
@@ -93,7 +93,7 @@ en:
         - q: "Are our API keys safe?"
           a: "They're stored encrypted and never shown again after you enter them, not even in the dashboard."
         - q: "Do donors get a confirmation?"
-          a: "Anyone who gives an email address automatically gets a confirmation in your community's name. It doesn't replace an official donation receipt for tax purposes."
+          a: "Anyone who gives an email address automatically gets a confirmation in your organisation's name. It doesn't replace an official donation receipt for tax purposes."
         - q: "Can we show several languages?"
           a: "Yes. The terminal comes in German, Bosnian and English, and you enter your wording for each language separately."
     imprint:
@@ -107,7 +107,7 @@ en:
       pdv: "VAT number (PDV, Bosnia and Herzegovina)"
       country: "Bosnia and Herzegovina"
     footer:
-      tagline: "Card donations for mosques and communities."
+      tagline: "Card donations for charities and organisations."
       imprint: "Legal notice"
       privacy: "Privacy"
       terms: "Terms"
@@ -121,7 +121,7 @@ en:
         - title: "Note your merchant code"
           text: "Your merchant code is in your SumUp account and looks like this: MK01A8C2."
         - title: "Create an affiliate key"
-          text: "In the same Toolkit, open Affiliate Keys. Enter an application identifier, for example org.your-community.donations, and choose Add. SumUp requires this key for card reader payments."
+          text: "In the same Toolkit, open Affiliate Keys. Enter an application identifier, for example org.your-organisation.donations, and choose Add. SumUp requires this key for card reader payments."
         - title: "Enter your credentials"
           text: "Enter everything under Payments in your dashboard. We check it with SumUp straight away."
         - title: "Pair the Solo reader"
@@ -135,17 +135,17 @@ en:
         - "30 days free, no credit card needed"
         - "Try your terminal right away in test mode"
         - "Connect a payment provider when you're ready"
-      organisation: "Your community"
+      organisation: "Your organisation"
       you: "Your login"
       submit: "Create account"
       subdomain_hint: "This is the address of your dashboard."
-      terms_html: "I am at least 18 and authorised to act for this community. I accept the %{terms} and have read the %{privacy}."
+      terms_html: "I am at least 18 and authorised to act for this organisation. I accept the %{terms} and have read the %{privacy}."
       terms_link: "terms"
       fields:
-        organisation_name: "Name of your community"
+        organisation_name: "Name of your organisation"
         subdomain: "Your address"
     account_lookups:
       title: "Log in"
-      lead: "Enter your email address and we'll send you your community's login link."
+      lead: "Enter your email address and we'll send you your organisation's login link."
       submit: "Send link"
       sent: "If we know an account for this address, the login link is on its way."

@@ -40,12 +40,12 @@
       </ol>
 
       <div class="poster">
-        <p class="poster__mosque"><%= t("marketing.how.addresses") %></p>
+        <p class="poster__title"><%= t("marketing.how.addresses") %></p>
         <ul class="addresses">
-          <% { "eingang" => :main, "frauen" => :women, "cafe" => :cafe }.each do |slug, label| %>
+          <% { "eingang" => :main, "empfang" => :reception, "cafe" => :cafe }.each do |slug, label| %>
             <li>
               <span><%= t("marketing.how.address_labels.#{label}") %></span>
-              <code><%= slug %>.dzemat-demo.<%= AppDomain.host %></code>
+              <code><%= slug %>.demo.<%= AppDomain.host %></code>
             </li>
           <% end %>
         </ul>
@@ -99,7 +99,7 @@
 
       <figure class="demo" data-color-demo aria-label="<%= t("marketing.demo.label") %>">
         <div class="term-mock" data-color-target>
-          <p class="term-mock__name">Džemat Demo</p>
+          <p class="term-mock__name">Demo e.V.</p>
           <p class="term-mock__header"><%= t("marketing.demo.header") %></p>
           <p class="term-mock__sub"><%= t("marketing.demo.subheader") %></p>
           <div class="term-mock__card" aria-hidden="true">

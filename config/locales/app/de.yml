@@ -32,7 +32,7 @@ de:
   activemodel:
     attributes:
       signup:
-        organisation_name: "Name der Gemeinde"
+        organisation_name: "Name der Organisation"
         subdomain: "Adresse"
         name: "Name"
         email: "E-Mail"
@@ -177,7 +177,7 @@ de:
       languages: "Sprachen des Terminals (die erste ist die Standardsprache)"
       time_zone: "Zeitzone"
       receipt_footer: "Fußzeile der Spendenbestätigung"
-      receipt_hint: "Zum Beispiel Name und Anschrift Ihrer Gemeinde."
+      receipt_hint: "Zum Beispiel Name und Anschrift Ihrer Organisation."
     payments:
       lead: "Zahlungen laufen über Ihr eigenes Konto beim Anbieter. Verbinden Sie es hier."
       connected: "%{provider} ist verbunden."

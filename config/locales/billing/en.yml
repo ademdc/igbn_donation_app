@@ -30,7 +30,7 @@ en:
       extra_hint: "%{included} terminal is included, each extra one costs %{price} per month. You're charged for at least as many as are active."
       details: "Billing details"
       fields:
-        name: "Name of your community"
+        name: "Name of your organisation"
         address: "Street and number"
         zip: "Postcode"
         city: "City"

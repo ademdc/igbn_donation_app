@@ -2,7 +2,7 @@ de:
   terminal:
     defaults:
       title: "Digitale Spende"
-      subtitle: "Danke, dass Sie unsere Gemeinde unterstützen."
+      subtitle: "Danke, dass Sie unsere Arbeit unterstützen."
       thank_you: "Vielen Dank!"
     select_amount: "Wählen Sie den Spendenbetrag"
     custom_amount: "Oder geben Sie einen eigenen Betrag ein"

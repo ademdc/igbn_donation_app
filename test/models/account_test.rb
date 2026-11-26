@@ -4,7 +4,7 @@ class AccountTest < ActiveSupport::TestCase
   test "reserved and malformed subdomains are refused" do
     assert_not Account.new(name: "x", subdomain: "admin").valid?
     assert_not Account.new(name: "x", subdomain: "-bad-").valid?
-    assert Account.new(name: "x", subdomain: "dzemat-nurnberg").valid?
+    assert Account.new(name: "x", subdomain: "tafel-nurnberg").valid?
   end
 
   test "colours must be plain hex, because they end up in a style tag" do

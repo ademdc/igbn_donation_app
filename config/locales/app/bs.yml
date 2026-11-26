@@ -27,7 +27,7 @@ bs:
   activemodel:
     attributes:
       signup:
-        organisation_name: "Naziv džemata"
+        organisation_name: "Naziv organizacije"
         subdomain: "Adresa"
         name: "Ime"
         email: "Email"
@@ -173,7 +173,7 @@ bs:
       languages: "Jezici terminala (prvi je zadani)"
       time_zone: "Vremenska zona"
       receipt_footer: "Podnožje potvrde o donaciji"
-      receipt_hint: "Na primjer naziv i adresa vašeg džemata."
+      receipt_hint: "Na primjer naziv i adresa vaše organizacije."
     payments:
       lead: "Plaćanja idu preko vašeg vlastitog računa kod pružatelja. Povežite ga ovdje."
       connected: "%{provider} je povezan."

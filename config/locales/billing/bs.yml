@@ -31,7 +31,7 @@ bs:
       extra_hint: "%{included} terminal je uključen, svaki dodatni košta %{price} mjesečno. Naplaćuje se najmanje onoliko koliko ih je aktivno."
       details: "Podaci za račun"
       fields:
-        name: "Naziv džemata"
+        name: "Naziv organizacije"
         address: "Ulica i broj"
         zip: "Poštanski broj"
         city: "Grad"

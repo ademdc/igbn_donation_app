@@ -14,12 +14,12 @@ class TerminalPageTest < ActionDispatch::IntegrationTest
   end
 
   test "shows the account's branding and wording" do
-    @account.update!(primary_color: "#112233", preset_amounts: [7, 14], terminal_copy: { "bs" => { "title" => "Naša džamija" } }, locales: %w[bs de])
+    @account.update!(primary_color: "#112233", preset_amounts: [7, 14], terminal_copy: { "bs" => { "title" => "Naša organizacija" } }, locales: %w[bs de])
 
     get "/"
 
     assert_response :success
-    assert_select "h1", "Naša džamija"
+    assert_select "h1", "Naša organizacija"
     assert_select "style", /--primary: #112233/
     assert_select ".preset-amount-btn", 2
     assert_select ".kiosk__test"

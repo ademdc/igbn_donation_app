@@ -39,7 +39,7 @@ class MarketingTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "signing up confirms the authority to act for the community" do
+  test "signing up confirms the authority to act for the organisation" do
     { "de" => "berechtigt", "en" => "authorised", "bs" => "ovlašten" }.each do |locale, word|
       get "/#{locale}/signup"
       assert_select ".signup-terms", /#{word}/
@@ -79,14 +79,14 @@ class MarketingTest < ActionDispatch::IntegrationTest
 
   test "signup creates an account with a working test terminal and hands over to its host" do
     assert_difference -> { Account.count } => 1, -> { Terminal.count } => 1 do
-      post "/de/signup", params: { signup: { organisation_name: "Džemat Nürnberg", subdomain: "dzemat-nurnberg", name: "Adem",
+      post "/de/signup", params: { signup: { organisation_name: "Tafel Nürnberg", subdomain: "tafel-nurnberg", name: "Adem",
                                              email: "a@example.com", password: "correct-horse-battery", terms: "1" } }
     end
-    assert_match %r{\Ahttp://dzemat-nurnberg\.localhost/session/.+welcome=1\z}, response.location
+    assert_match %r{\Ahttp://tafel-nurnberg\.localhost/session/.+welcome=1\z}, response.location
 
-    terminal = Account.find_by(subdomain: "dzemat-nurnberg").terminals.first
+    terminal = Account.find_by(subdomain: "tafel-nurnberg").terminals.first
     assert terminal.test_mode?
-    assert_equal "terminal1.dzemat-nurnberg.localhost", terminal.hostname
+    assert_equal "terminal1.tafel-nurnberg.localhost", terminal.hostname
 
     get response.location
     assert_redirected_to %r{/dashboard}

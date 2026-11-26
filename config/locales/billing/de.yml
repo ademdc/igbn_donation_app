@@ -31,7 +31,7 @@ de:
       extra_hint: "%{included} Terminal ist inklusive, jedes weitere kostet %{price} pro Monat. Es werden mindestens so viele berechnet, wie aktiv sind."
       details: "Rechnungsdaten"
       fields:
-        name: "Name der Gemeinde"
+        name: "Name der Organisation"
         address: "Straße und Hausnummer"
         zip: "PLZ"
         city: "Ort"
