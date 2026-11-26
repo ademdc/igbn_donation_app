@@ -5,39 +5,21 @@
 %>
 
 <section class="hero">
+  <picture class="hero__photo">
+    <source media="(min-width: 761px)" srcset="<%= image_path("hero-desktop.webp") %>">
+    <%= image_tag "hero-mobile.webp", srcset: { image_path("hero-mobile-small.webp") => "760w", image_path("hero-mobile.webp") => "1218w" }, sizes: "100vw",
+          alt: "", width: 1218, height: 1292, fetchpriority: "high" %>
+  </picture>
+
   <div class="wrap hero__inner">
     <div class="hero__copy">
       <h1 class="hero__title"><%= t("marketing.hero.title") %></h1>
       <p class="hero__lead"><%= t("marketing.hero.lead") %></p>
       <div class="hero__actions">
-        <%= link_to t("marketing.hero.cta"), signup_path(locale: I18n.locale), class: "button" %>
+        <%= link_to t("marketing.hero.cta"), signup_path(locale: I18n.locale), class: "button button--light" %>
         <p class="hero__note"><%= t("marketing.hero.note") %></p>
       </div>
     </div>
-
-    <figure class="demo" data-color-demo aria-label="<%= t("marketing.demo.label") %>">
-      <div class="term-mock" data-color-target>
-        <p class="term-mock__name">Džemat Demo</p>
-        <p class="term-mock__header"><%= t("marketing.demo.header") %></p>
-        <p class="term-mock__sub"><%= t("marketing.demo.subheader") %></p>
-        <div class="term-mock__card" aria-hidden="true">
-          <div class="term-mock__amounts">
-            <span>€5</span><span class="is-selected">€10</span><span>€20</span>
-          </div>
-          <p class="term-mock__custom"><%= t("marketing.demo.custom") %></p>
-          <p class="term-mock__donate"><%= t("marketing.demo.donate") %></p>
-        </div>
-      </div>
-
-      <div class="demo__languages" role="group" aria-label="<%= t("marketing.demo.colors") %>">
-        <span class="demo__languages-label"><%= t("marketing.demo.colors") %></span>
-        <% demo_colors.each_with_index do |(key, (primary, background)), index| %>
-          <button type="button" class="chip" data-color="<%= primary %>" data-background="<%= background %>" aria-pressed="<%= index.zero? %>">
-            <span class="chip__swatch" style="background: <%= primary %>" aria-hidden="true"></span> <%= t("marketing.demo.color_names.#{key}") %>
-          </button>
-        <% end %>
-      </div>
-    </figure>
   </div>
 </section>
 
@@ -108,29 +90,60 @@
 </section>
 
 <section class="pricing" id="pricing" aria-labelledby="pricing-title">
-  <div class="wrap">
-    <h2 class="section-title" id="pricing-title"><%= t("marketing.pricing.title") %></h2>
+  <div class="wrap pricing__layout">
+    <div class="brand">
+      <h2 class="section-title" id="brand-title"><%= t("marketing.demo.colors") %></h2>
+      <p class="brand__text"><%= t("marketing.demo.text") %></p>
 
-    <div class="plans plans--single">
-      <article class="plan plan--full" aria-labelledby="plan-title">
-        <h3 class="plan__name" id="plan-title"><%= t("marketing.pricing.plan") %></h3>
-        <p class="plan__price"><%= t("marketing.pricing.price") %></p>
-        <p class="plan__per"><%= t("marketing.pricing.per") %></p>
-        <ul class="plan__includes">
-          <% t("marketing.pricing.includes").each do |line| %>
-            <li><%= line %></li>
+      <figure class="demo" data-color-demo aria-label="<%= t("marketing.demo.label") %>">
+        <div class="term-mock" data-color-target>
+          <p class="term-mock__name">Džemat Demo</p>
+          <p class="term-mock__header"><%= t("marketing.demo.header") %></p>
+          <p class="term-mock__sub"><%= t("marketing.demo.subheader") %></p>
+          <div class="term-mock__card" aria-hidden="true">
+            <div class="term-mock__amounts">
+              <span>€5</span><span class="is-selected">€10</span><span>€20</span>
+            </div>
+            <p class="term-mock__custom"><%= t("marketing.demo.custom") %></p>
+            <p class="term-mock__donate"><%= t("marketing.demo.donate") %></p>
+          </div>
+        </div>
+
+        <div class="demo__languages" role="group" aria-label="<%= t("marketing.demo.colors") %>">
+          <span class="demo__languages-label"><%= t("marketing.demo.colors") %></span>
+          <% demo_colors.each_with_index do |(key, (primary, background)), index| %>
+            <button type="button" class="chip" data-color="<%= primary %>" data-background="<%= background %>" aria-pressed="<%= index.zero? %>">
+              <span class="chip__swatch" style="background: <%= primary %>" aria-hidden="true"></span> <%= t("marketing.demo.color_names.#{key}") %>
+            </button>
           <% end %>
-        </ul>
-        <p class="plan__addon"><%= t("marketing.pricing.addon") %></p>
-        <div class="plan__guarantee">
-          <h4><%= t("marketing.pricing.guarantee_title") %></h4>
-          <p><%= t("marketing.pricing.guarantee") %></p>
         </div>
-        <div class="plan__footer">
-          <%= link_to t("marketing.pricing.cta"), signup_path(locale: I18n.locale), class: "button button--accent" %>
-          <p class="plan__note"><%= t("marketing.pricing.note") %></p>
-        </div>
-      </article>
+      </figure>
+    </div>
+
+    <div class="pricing__plan">
+      <h2 class="section-title" id="pricing-title"><%= t("marketing.pricing.title") %></h2>
+
+      <div class="plans plans--single">
+        <article class="plan plan--full" aria-labelledby="plan-title">
+          <h3 class="plan__name" id="plan-title"><%= t("marketing.pricing.plan") %></h3>
+          <p class="plan__price"><%= t("marketing.pricing.price") %></p>
+          <p class="plan__per"><%= t("marketing.pricing.per") %></p>
+          <ul class="plan__includes">
+            <% t("marketing.pricing.includes").each do |line| %>
+              <li><%= line %></li>
+            <% end %>
+          </ul>
+          <p class="plan__addon"><%= t("marketing.pricing.addon") %></p>
+          <div class="plan__guarantee">
+            <h4><%= t("marketing.pricing.guarantee_title") %></h4>
+            <p><%= t("marketing.pricing.guarantee") %></p>
+          </div>
+          <div class="plan__footer">
+            <%= link_to t("marketing.pricing.cta"), signup_path(locale: I18n.locale), class: "button button--accent" %>
+            <p class="plan__note"><%= t("marketing.pricing.note") %></p>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>

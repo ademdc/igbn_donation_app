@@ -23,6 +23,7 @@ de:
       custom: "Eigener Betrag"
       donate: "Jetzt spenden"
       colors: "Ihre Farben"
+      text: "Logo, Farben, Überschrift und Beträge legen Sie selbst fest. Probieren Sie es aus:"
       color_names: { teal: "Grün", blue: "Blau", plum: "Pflaume", clay: "Terrakotta" }
     how:
       title: "So funktioniert's"

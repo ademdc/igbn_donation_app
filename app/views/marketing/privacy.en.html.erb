@@ -1,0 +1,65 @@
+<% company = Rails.configuration.x.company %>
+<% content_for :title, "Privacy policy – #{brand_name}" %>
+
+<section class="legal">
+  <div class="wrap">
+    <h1>Privacy policy</h1>
+    <p class="legal__meta">Last updated: 26 November 2026</p>
+
+    <%# TODO: have a lawyer review this before launch (Art. 27 representative, Art. 9) %>
+    <p class="legal__draft">Draft. This policy will be legally reviewed before launch. This is a translation of the <%= link_to "German version", marketing_privacy_path(locale: :de) %>.</p>
+
+    <h2>1. Controller</h2>
+    <p><%= company[:legal_name] %> (<%= company[:name] %>), <%= company[:address] %>, <%= company[:city] %>, <%= company[:country] %>. Represented by its director <%= company[:director] %>. Email: <%= mail_to Rails.configuration.x.contact_email %>.</p>
+    <p>We have not appointed a data protection officer. Please send questions about data protection to the email address above.</p>
+
+    <h2>2. Who is responsible for what</h2>
+    <p>We are responsible for this website and for the accounts of our customers, the communities and associations.</p>
+    <p>When you donate at a terminal, the community your donation goes to is responsible. We then process your data only on its behalf and on its instructions (Art. 28 GDPR). Questions and requests for access or deletion are best sent to the community directly. We forward any requests we receive to it.</p>
+
+    <h2>3. Visiting the website and the terminals</h2>
+    <p>On every visit our servers process your IP address, the time, the address requested and the status code. These appear in our hosting provider's server logs, which are deleted automatically after a short time. To prevent abuse, such as many login attempts in a row, we count requests per IP address in memory for at most one hour.</p>
+    <p>The legal basis is our legitimate interest in secure and stable operation (Art. 6(1)(f) GDPR).</p>
+
+    <h2>4. Cookies</h2>
+    <p>We set only one technically necessary cookie ("_donation_session"). It keeps you logged in and protects forms against abuse. It is deleted when you close the browser or log out. The legal basis is Section 25(2) no. 2 of the German TDDDG and, for the processing that follows, Art. 6(1)(f) GDPR.</p>
+    <p>We use no analytics, tracking or advertising services and embed no content from other providers. Our fonts are served from our own server.</p>
+
+    <h2>5. Signup and customer accounts</h2>
+    <p>For a customer account we store the community's name, the chosen address, the users' names and email addresses, the password in hashed form, the terminals' logo, colours and wording, and the payment provider credentials, which are stored encrypted.</p>
+    <p>The legal basis is the contract with the customer (Art. 6(1)(b) GDPR). We keep the data as long as the account exists. After the contract ends, we delete it on request, and at the latest twelve months after the last paid year or the trial ended, unless we have to keep it under section 6.</p>
+
+    <h2>6. Billing</h2>
+    <p>For billing we store the billing address, the services booked, the amounts and the receipt of transfers. With a transfer we also receive the account holder's name and bank details.</p>
+    <p>The legal bases are the contract (Art. 6(1)(b) GDPR) and statutory retention obligations (Art. 6(1)(c) GDPR). We keep invoices and accounting records for as long as tax and commercial law require, usually ten years.</p>
+
+    <h2>7. Email</h2>
+    <p>We only send emails that are part of the service: confirmations, password links, reminders before the trial or the year ends and, when donors give their address, donation confirmations. There is no newsletter.</p>
+    <p>We send them through Postmark (AC PM LLC, Chicago, USA). Postmark receives the recipient's address and the content of the email and keeps them for a limited time for delivery and troubleshooting.</p>
+
+    <h2>8. Donors' data</h2>
+    <p>For each donation we store, on behalf of the community, the amount, the currency, the time, the payment status and the payment provider's reference. Name and email address are optional; we use the email address only for the donation confirmation.</p>
+    <p>You enter your card details on the payment provider's card reader. They never reach us. The payment provider, such as SumUp, processes the payment under its own privacy policy.</p>
+    <p>A donation to a religious community can reveal your religious beliefs. The community is responsible for having a legal basis to process this data. We don't use it for any purpose of our own.</p>
+
+    <h2>9. Service providers</h2>
+    <p>We use these service providers and have data processing agreements with them:</p>
+    <ul>
+      <li>Fly.io, Inc. (USA) runs our servers in Frankfurt am Main.</li>
+      <li>Neon (Databricks, Inc., USA) runs our database on Amazon Web Services in Frankfurt am Main.</li>
+      <li>Postmark (AC PM LLC, USA) sends our emails, see section 7.</li>
+    </ul>
+
+    <h2>10. International transfers</h2>
+    <p>We are based in Bosnia and Herzegovina, which has no EU adequacy decision. Our staff access the data from there to run the service and support customers. These transfers are based on the European Commission's Standard Contractual Clauses (Art. 46(2)(c) GDPR).</p>
+    <p>Our service providers are based in the USA. Transfers to them are based on the EU-US Data Privacy Framework (Art. 45 GDPR) or, where a provider is not certified, on Standard Contractual Clauses.</p>
+
+    <h2>11. Your rights</h2>
+    <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20). Where we process data based on our legitimate interest, you can object on grounds relating to your particular situation (Art. 21).</p>
+    <p>You can also complain to a data protection supervisory authority (Art. 77 GDPR), in particular in the country where you live or work.</p>
+    <p>There is no automated decision-making or profiling.</p>
+
+    <h2>12. Changes</h2>
+    <p>We update this policy when the service or the law changes. The version published here applies.</p>
+  </div>
+</section>

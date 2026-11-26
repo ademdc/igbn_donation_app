@@ -1,0 +1,79 @@
+<%
+  company = Rails.configuration.x.company
+  monthly = Account::BASE_PRICE_CENTS / 100
+  extra = Account::EXTRA_TERMINAL_PRICE_CENTS / 100
+  trial_days = Account::TRIAL_LENGTH.in_days.to_i
+%>
+<% content_for :title, "Allgemeine Geschäftsbedingungen – #{brand_name}" %>
+
+<section class="legal">
+  <div class="wrap">
+    <h1>Allgemeine Geschäftsbedingungen</h1>
+    <p class="legal__meta">Stand: 26. November 2026</p>
+
+    <%# TODO: have a lawyer review this before launch (VAT, place of jurisdiction, guarantee) %>
+    <p class="legal__draft">Entwurf. Diese Bedingungen werden vor dem offiziellen Start rechtlich geprüft.</p>
+
+    <h2>§ 1 Anbieter und Geltungsbereich</h2>
+    <p>(1) Anbieter von <%= brand_name %> ist die <%= company[:name] %>, <%= company[:address] %>, <%= company[:city] %>, Bosnien und Herzegowina (im Folgenden „wir“). Kontakt: <%= mail_to Rails.configuration.x.contact_email %>.</p>
+    <p>(2) Diese Bedingungen gelten für alle Verträge über die Nutzung von <%= brand_name %> zwischen uns und Gemeinden, Vereinen und anderen Organisationen (im Folgenden „Kunde“). Abweichende Bedingungen des Kunden gelten nur, wenn wir ihnen schriftlich zustimmen.</p>
+    <p>(3) Unser Angebot richtet sich ausschließlich an Organisationen und Unternehmer im Sinne von § 14 BGB, nicht an Verbraucher. Wer ein Konto anlegt, muss mindestens 18 Jahre alt und berechtigt sein, den Kunden zu vertreten.</p>
+
+    <h2>§ 2 Leistungen</h2>
+    <p>(1) <%= brand_name %> ist eine Software, die im Browser läuft. Der Kunde erhält eine eigene Adresse, Spendenterminals, die er auf eigenen Tablets oder anderen Geräten öffnet, und eine Übersicht über die eingegangenen Spenden. Er kann Logo, Farben, Texte und Beträge selbst festlegen.</p>
+    <p>(2) Die Kartenzahlungen wickelt ein Zahlungsdienstleister ab, den der Kunde selbst auswählt und mit dem er einen eigenen Vertrag schließt, derzeit SumUp. Die Spenden fließen direkt vom Zahlungsdienstleister an den Kunden. Wir nehmen zu keinem Zeitpunkt Spendengelder entgegen und zahlen keine aus. Für Kartenleser, Gebühren und Auszahlungen gelten allein die Bedingungen des Zahlungsdienstleisters.</p>
+    <p>(3) Tablets, Kartenleser, Halterungen und die Internetverbindung stellt der Kunde selbst.</p>
+    <p>(4) Wir entwickeln den Dienst weiter und dürfen ihn ändern, solange die wesentlichen Funktionen erhalten bleiben und die Änderung für den Kunden zumutbar ist.</p>
+
+    <h2>§ 3 Vertragsschluss und Testphase</h2>
+    <p>(1) Der Vertrag kommt zustande, wenn der Kunde das Registrierungsformular absendet und wir das Konto freischalten.</p>
+    <p>(2) Die ersten <%= trial_days %> Tage sind kostenlos. Die Testphase endet automatisch. Sie verlängert sich nicht kostenpflichtig, und wir fragen keine Zahlungsdaten ab. Danach nehmen die Terminals erst wieder Spenden an, wenn der Kunde ein Jahr gebucht hat. Die Übersicht und die gespeicherten Daten bleiben erreichbar.</p>
+
+    <h2>§ 4 Preise und Zahlung</h2>
+    <p>(1) Ein Jahr kostet <%= monthly %> € pro Monat, also <%= monthly * 12 %> € pro Jahr, und enthält ein Terminal. Jedes weitere Terminal kostet <%= extra %> € pro Monat. Es gelten die Preise, die bei der Buchung im Kundenkonto angezeigt werden.</p>
+    <%# TODO: VAT treatment depends on where we invoice from; to be confirmed by a tax advisor %>
+    <p>(2) Alle Preise verstehen sich zuzüglich einer gegebenenfalls anfallenden gesetzlichen Umsatzsteuer.</p>
+    <p>(3) Das Jahr wird im Voraus per Überweisung bezahlt. Der Kunde bucht im Kundenkonto und erhält dort die Bankverbindung und einen Verwendungszweck. Ab der Buchung hat er <%= Account::TRANSFER_GRACE.in_days.to_i %> Tage Zeit für die Überweisung; die Terminals laufen in dieser Zeit weiter. Das bezahlte Jahr beginnt mit dem Ende der Testphase oder des vorherigen Jahres, sonst mit der Buchung.</p>
+    <p>(4) Bucht der Kunde während eines bezahlten Jahres weitere Terminals hinzu, berechnen wir diese anteilig für jeden angefangenen Monat bis zum Ende des Jahres.</p>
+    <p>(5) Die Gebühren des Zahlungsdienstleisters zahlt der Kunde direkt an diesen. Sie sind nicht in unseren Preisen enthalten.</p>
+
+    <h2>§ 5 Laufzeit und Kündigung</h2>
+    <p>(1) Ein gebuchtes Jahr läuft zwölf Monate. Es verlängert sich nicht automatisch. Vor Ablauf erinnern wir per E-Mail; das nächste Jahr beginnt erst, wenn der Kunde es bucht und bezahlt.</p>
+    <p>(2) Der Kunde kann den Vertrag jederzeit per E-Mail beenden und sein Konto löschen lassen. Bereits bezahlte Zeiträume werden dabei nicht anteilig erstattet; § 6 bleibt unberührt.</p>
+    <p>(3) Wir können den Vertrag mit einer Frist von drei Monaten kündigen, frühestens zum Ende des bezahlten Jahres. Das Recht zur fristlosen Kündigung aus wichtigem Grund bleibt für beide Seiten bestehen. Ein wichtiger Grund liegt für uns insbesondere vor, wenn der Kunde den Dienst für rechtswidrige Zwecke nutzt.</p>
+    <p>(4) Bei Verstößen gegen diese Bedingungen dürfen wir die Terminals des Kunden vorübergehend sperren, wenn das zum Schutz von Spendern, Dritten oder des Dienstes nötig ist.</p>
+
+    <h2>§ 6 Garantie</h2>
+    <p>(1) Nimmt der Kunde in einem bezahlten Jahr über seine Terminals weniger Spenden ein, als er für dieses Jahr an uns gezahlt hat, erstatten wir ihm die Differenz. Beispiel: Bei <%= monthly * 12 %> € Jahresgebühr und 300 € Spenden erstatten wir <%= monthly * 12 - 300 %> €.</p>
+    <p>(2) Maßgeblich sind die Spenden, die die Übersicht im Kundenkonto für dieses Jahr als erfolgreich ausweist. Zahlungen im Testmodus zählen nicht. Die Gebühren des Zahlungsdienstleisters werden nicht abgezogen. Zur Jahresgebühr zählen auch die in diesem Jahr gezahlten Beträge für weitere Terminals.</p>
+    <p>(3) Der Kunde beantragt die Erstattung bis spätestens 30 Tage nach Ende des Jahres per E-Mail. Wir überweisen die Differenz innerhalb von 30 Tagen nach Eingang des Antrags.</p>
+    <p>(4) Die Garantie gilt nicht für Jahre, in denen wir die Terminals nach § 5 Abs. 4 gesperrt oder den Vertrag aus wichtigem Grund gekündigt haben.</p>
+
+    <h2>§ 7 Pflichten des Kunden</h2>
+    <p>(1) Der Kunde hält seine Zugangsdaten und die Schlüssel seines Zahlungsdienstleisters geheim und teilt uns einen Missbrauch unverzüglich mit.</p>
+    <p>(2) Der Kunde ist für seine Spendenaufrufe und Texte verantwortlich. Er sorgt dafür, dass sie rechtmäßig sind und keine Rechte Dritter verletzen, und stellt etwa erforderliche Zuwendungsbestätigungen selbst aus.</p>
+    <p>(3) Der Kunde darf den Dienst nur für Spenden an sich selbst nutzen, nicht für den Verkauf von Waren oder für Dritte.</p>
+
+    <h2>§ 8 Verfügbarkeit</h2>
+    <p>(1) Wir bemühen uns um einen möglichst unterbrechungsfreien Betrieb, schulden aber keine bestimmte Verfügbarkeit. Wartungsarbeiten führen wir nach Möglichkeit außerhalb der Gebetszeiten am Freitag und der Feiertage durch.</p>
+    <p>(2) Der Dienst hängt von Leistungen Dritter ab, insbesondere vom Zahlungsdienstleister des Kunden, unseren Hosting-Anbietern und der Internetverbindung vor Ort. Für deren Ausfälle sind wir nicht verantwortlich.</p>
+
+    <h2>§ 9 Haftung</h2>
+    <p>(1) Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit und nach dem Produkthaftungsgesetz.</p>
+    <p>(2) Bei leichter Fahrlässigkeit haften wir nur für die Verletzung wesentlicher Vertragspflichten, also solcher, deren Erfüllung den Vertrag erst möglich macht und auf die der Kunde vertrauen darf. Die Haftung ist dann auf den vertragstypischen, vorhersehbaren Schaden begrenzt, höchstens auf die Summe, die der Kunde in den zwölf Monaten vor dem Schadensereignis an uns gezahlt hat.</p>
+    <p>(3) Entgangene Spenden während eines Ausfalls sind kein vertragstypischer Schaden im Sinne von Abs. 2.</p>
+
+    <h2>§ 10 Datenschutz</h2>
+    <p>(1) Für die Daten der Kundenkonten sind wir verantwortlich. Einzelheiten stehen in der <%= link_to "Datenschutzerklärung", marketing_privacy_path(locale: I18n.locale) %>.</p>
+    <p>(2) Die Daten von Spendern verarbeiten wir im Auftrag des Kunden. Dafür schließen wir mit dem Kunden einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO, den wir auf Anfrage zur Verfügung stellen.</p>
+
+    <h2>§ 11 Änderungen dieser Bedingungen</h2>
+    <p>Wir können diese Bedingungen mit Wirkung für die Zukunft ändern. Wir teilen Änderungen mindestens sechs Wochen vor ihrem Inkrafttreten per E-Mail mit. Widerspricht der Kunde nicht innerhalb dieser Frist, gelten die Änderungen als angenommen. Auf das Widerspruchsrecht und diese Folge weisen wir in der Mitteilung hin. Widerspricht der Kunde, können beide Seiten den Vertrag zum Inkrafttreten der Änderung beenden; für ein bereits bezahltes Jahr erstatten wir dann den Anteil für die verbleibenden vollen Monate.</p>
+
+    <h2>§ 12 Schlussbestimmungen</h2>
+    <%# TODO: decide the place of jurisdiction with the lawyer %>
+    <p>(1) Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts.</p>
+    <p>(2) Sollte eine Bestimmung unwirksam sein, bleiben die übrigen Bestimmungen wirksam.</p>
+    <p>(3) Diese Bedingungen gibt es auch in anderen Sprachen. Maßgeblich ist die deutsche Fassung.</p>
+  </div>
+</section>

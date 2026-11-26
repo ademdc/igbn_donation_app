@@ -23,6 +23,7 @@ bs:
       custom: "Drugi iznos"
       donate: "Donirajte sada"
       colors: "Vaše boje"
+      text: "Logo, boje, naslov i iznose određujete sami. Isprobajte:"
       color_names: { teal: "Zelena", blue: "Plava", plum: "Šljiva", clay: "Terakota" }
     how:
       title: "Kako radi"

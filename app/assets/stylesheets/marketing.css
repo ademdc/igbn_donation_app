@@ -187,18 +187,45 @@ body.marketing {
 .locale-switch li a:hover { background: var(--plaster); }
 .locale-switch li a[aria-current="true"] { font-weight: 700; color: var(--teal); }
 
-/* Hero */
+/* Hero: full-bleed photo, the kiosk sits on the right of the image */
 
 .hero {
-  padding-block: clamp(3rem, 7vw, 6rem) var(--section-space);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(34rem, 46vw, 46rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+  background: #2b2622;
+  color: #fff;
+  overflow: hidden;
 }
 
-.hero__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(2.5rem, 6vw, 5rem);
-  align-items: center;
+.hero__photo,
+.hero__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
 }
+.hero__photo img {
+  object-fit: cover;
+  object-position: 70% 0;
+}
+
+/* Darkens the empty wall on the left so the copy stays readable */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(24 20 17 / 0.82) 0%, rgb(24 20 17 / 0.6) 38%, rgb(24 20 17 / 0) 62%);
+}
+
+.hero__inner { width: 100%; }
+
+.hero__copy { max-width: 36rem; }
 
 .hero__title {
   font-family: var(--font-display);
@@ -208,13 +235,14 @@ body.marketing {
   letter-spacing: -0.035em;
   max-width: 15ch;
   text-wrap: balance;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.25);
 }
 
 .hero__lead {
   margin-top: 1.5rem;
   max-width: 34rem;
   font-size: clamp(1.125rem, 1.6vw, 1.3rem);
-  color: var(--ink-soft);
+  color: rgb(255 255 255 / 0.9);
 }
 
 .hero__actions {
@@ -227,8 +255,48 @@ body.marketing {
 
 .hero__note {
   font-size: 0.95rem;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.button--light {
+  background: #fff;
+  color: var(--ink);
+}
+.button--light:hover { background: var(--saffron); }
+
+/* Pricing row: the colour demo on the left, the plan on the right */
+
+/* Rows shared through subgrid: title, intro, card. The cards line up even when a title wraps. */
+.pricing__layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.brand,
+.pricing__plan {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
+}
+
+.brand__text {
+  margin-top: 1.25rem;
+  max-width: 30rem;
+  font-size: 1.125rem;
   color: var(--ink-soft);
 }
+
+.pricing__layout .demo,
+.pricing__plan .plans {
+  grid-row: 3;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  align-self: start;
+}
+
+.pricing__plan .plans--single { grid-template-columns: minmax(0, 1fr); }
 
 /* Live demo: the listener's screen during the khutbah */
 
@@ -604,13 +672,31 @@ body.marketing {
 }
 .legal h2 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
 .legal p, .legal address { color: var(--ink-soft); font-style: normal; margin-bottom: 0.75rem; }
+.legal ul { color: var(--ink-soft); padding-left: 1.25rem; margin-bottom: 0.75rem; }
+.legal li { margin-bottom: 0.35rem; }
+.legal .legal__meta { font-size: 0.95rem; margin-top: 0.5rem; }
+.legal .legal__draft {
+  margin-block: 1.5rem 2rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 4px solid var(--saffron);
+  border-radius: 6px;
+  background: rgb(232 162 58 / 0.12);
+  color: var(--ink);
+}
 
 /* Responsive */
 
 @media (max-width: 900px) {
   .plans { grid-template-columns: minmax(0, 1fr); }
 
-  .hero__inner,
+  .pricing__layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: var(--section-space);
+  }
+  .brand, .pricing__plan { grid-row: auto; grid-template-rows: none; }
+  .pricing__layout .demo, .pricing__plan .plans { grid-row: auto; }
+
   .how__layout,
   .faq__inner {
     grid-template-columns: minmax(0, 1fr);
@@ -624,6 +710,28 @@ body.marketing {
   .locale-switch { margin-left: auto; }
   .benefits__list { grid-template-columns: minmax(0, 1fr); }
   .demo { min-height: 22rem; }
+
+  /* Portrait photo on top, copy below it on the dark floor */
+  .hero {
+    display: block;
+    min-height: 0;
+    padding-block: 0 3rem;
+  }
+  .hero::before { content: none; }
+  .hero__photo {
+    position: relative;
+    display: block;
+    height: min(100vw, 36rem);
+    z-index: 0;
+  }
+  .hero__photo img { z-index: 0; object-position: 55% 0; }
+  .hero__photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(43 38 34 / 0) 55%, #2b2622 100%);
+  }
+  .hero__inner { position: relative; margin-top: -3rem; }
 }
 
 /* Phones: logo, language and the call to action only; log in moves to the footer */

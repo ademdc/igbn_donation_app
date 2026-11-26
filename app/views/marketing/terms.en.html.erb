@@ -1,0 +1,77 @@
+<%
+  company = Rails.configuration.x.company
+  monthly = Account::BASE_PRICE_CENTS / 100
+  extra = Account::EXTRA_TERMINAL_PRICE_CENTS / 100
+  trial_days = Account::TRIAL_LENGTH.in_days.to_i
+%>
+<% content_for :title, "Terms of service – #{brand_name}" %>
+
+<section class="legal">
+  <div class="wrap">
+    <h1>Terms of service</h1>
+    <p class="legal__meta">Last updated: 26 November 2026</p>
+
+    <%# TODO: have a lawyer review this before launch (VAT, place of jurisdiction, guarantee) %>
+    <p class="legal__draft">Draft. These terms will be legally reviewed before launch. This is a translation; the <%= link_to "German version", marketing_terms_path(locale: :de) %> is binding.</p>
+
+    <h2>1. Provider and scope</h2>
+    <p>(1) <%= brand_name %> is provided by <%= company[:name] %>, <%= company[:address] %>, <%= company[:city] %>, Bosnia and Herzegovina ("we"). Contact: <%= mail_to Rails.configuration.x.contact_email %>.</p>
+    <p>(2) These terms apply to all contracts for the use of <%= brand_name %> between us and communities, associations and other organisations ("customer"). Other terms of the customer apply only if we agree to them in writing.</p>
+    <p>(3) We offer the service only to organisations and businesses, not to consumers. Whoever signs up must be at least 18 and authorised to act for the customer.</p>
+
+    <h2>2. The service</h2>
+    <p>(1) <%= brand_name %> is software that runs in the browser. The customer gets its own address, donation terminals that it opens on its own tablets or other devices, and an overview of the donations received. It sets the logo, colours, wording and amounts itself.</p>
+    <p>(2) Card payments are processed by a payment provider that the customer chooses and contracts with directly, currently SumUp. Donations go directly from the payment provider to the customer. We never receive or pay out donations. Card readers, fees and payouts are governed by the payment provider's terms alone.</p>
+    <p>(3) The customer provides the tablets, card readers, stands and internet connection.</p>
+    <p>(4) We keep developing the service and may change it as long as its essential functions remain and the change is reasonable for the customer.</p>
+
+    <h2>3. Contract and trial</h2>
+    <p>(1) The contract is concluded when the customer submits the signup form and we open the account.</p>
+    <p>(2) The first <%= trial_days %> days are free. The trial ends on its own. It does not turn into a paid plan, and we don't ask for payment details. After it, the terminals take donations again only once the customer books a year. The dashboard and the stored data remain available.</p>
+
+    <h2>4. Prices and payment</h2>
+    <p>(1) A year costs €<%= monthly %> per month, so €<%= monthly * 12 %> per year, and includes one terminal. Each additional terminal costs €<%= extra %> per month. The prices shown in the account when booking apply.</p>
+    <p>(2) All prices are exclusive of any statutory VAT that may apply.</p>
+    <p>(3) The year is paid in advance by bank transfer. The customer books in the account and gets the bank details and a payment reference there. From booking, it has <%= Account::TRANSFER_GRACE.in_days.to_i %> days to make the transfer; the terminals keep running meanwhile. The paid year starts when the trial or the previous year ends, otherwise on booking.</p>
+    <p>(4) Terminals added during a paid year are charged pro rata for each started month until the end of that year.</p>
+    <p>(5) The customer pays the payment provider's fees directly to the provider. They are not included in our prices.</p>
+
+    <h2>5. Term and termination</h2>
+    <p>(1) A booked year runs for twelve months. It does not renew automatically. We send a reminder by email before it ends; the next year starts only when the customer books and pays for it.</p>
+    <p>(2) The customer can end the contract at any time by email and have its account deleted. Periods already paid for are not refunded pro rata; section 6 remains unaffected.</p>
+    <p>(3) We can end the contract with three months' notice, at the earliest at the end of the paid year. Both sides keep the right to terminate without notice for good cause. Good cause for us includes the customer using the service for unlawful purposes.</p>
+    <p>(4) If the customer breaches these terms, we may temporarily block its terminals where this is needed to protect donors, third parties or the service.</p>
+
+    <h2>6. Guarantee</h2>
+    <p>(1) If the customer's terminals take less in donations in a paid year than the customer paid us for that year, we refund the difference. Example: with a €<%= monthly * 12 %> yearly fee and €300 in donations, we refund €<%= monthly * 12 - 300 %>.</p>
+    <p>(2) What counts are the donations that the account's overview shows as successful for that year. Payments in test mode don't count. The payment provider's fees are not deducted. The yearly fee includes amounts paid for additional terminals in that year.</p>
+    <p>(3) The customer requests the refund by email no later than 30 days after the year ends. We transfer the difference within 30 days of receiving the request.</p>
+    <p>(4) The guarantee does not apply to years in which we blocked the terminals under section 5(4) or terminated the contract for good cause.</p>
+
+    <h2>7. Customer obligations</h2>
+    <p>(1) The customer keeps its login details and its payment provider's keys secret and tells us immediately about any misuse.</p>
+    <p>(2) The customer is responsible for its donation appeals and wording. It makes sure they are lawful and don't infringe the rights of others, and issues any donation receipts required by law itself.</p>
+    <p>(3) The customer may use the service only for donations to itself, not to sell goods or to collect for others.</p>
+
+    <h2>8. Availability</h2>
+    <p>(1) We aim for uninterrupted operation but don't guarantee a particular availability. Where possible, we schedule maintenance outside Friday prayers and religious holidays.</p>
+    <p>(2) The service depends on third parties, in particular the customer's payment provider, our hosting providers and the internet connection on site. We are not responsible for their outages.</p>
+
+    <h2>9. Liability</h2>
+    <p>(1) We are liable without limitation for intent and gross negligence, for injury to life, body or health, and under the German Product Liability Act.</p>
+    <p>(2) For slight negligence, we are liable only for breaches of essential contractual obligations, meaning obligations that make the contract possible in the first place and on which the customer may rely. Liability is then limited to the typical, foreseeable damage, and at most to the amount the customer paid us in the twelve months before the damage occurred.</p>
+    <p>(3) Donations missed during an outage are not typical damage within the meaning of paragraph 2.</p>
+
+    <h2>10. Data protection</h2>
+    <p>(1) We are the controller for the data of customer accounts. Details are in the <%= link_to "privacy policy", marketing_privacy_path(locale: I18n.locale) %>.</p>
+    <p>(2) We process donors' data on behalf of the customer. For this we conclude a data processing agreement under Art. 28 GDPR with the customer, which we provide on request.</p>
+
+    <h2>11. Changes to these terms</h2>
+    <p>We can change these terms for the future. We announce changes by email at least six weeks before they take effect. If the customer doesn't object within that time, the changes count as accepted. We point out the right to object and this consequence in the announcement. If the customer objects, either side can end the contract when the change takes effect; for a year already paid, we then refund the share for the remaining full months.</p>
+
+    <h2>12. Final provisions</h2>
+    <p>(1) The law of the Federal Republic of Germany applies, excluding the UN Convention on Contracts for the International Sale of Goods.</p>
+    <p>(2) If a provision is invalid, the remaining provisions stay valid.</p>
+    <p>(3) These terms are available in several languages. The German version is binding.</p>
+  </div>
+</section>

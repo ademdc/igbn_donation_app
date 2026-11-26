@@ -49,9 +49,25 @@ class MarketingTest < ActionDispatch::IntegrationTest
   test "the privacy policy names Postmark and covers transfers outside the EU" do
     get "/de/privacy"
 
+    assert_select "h1", "Datenschutzerklärung"
     assert_select ".legal", /Postmark/
+    assert_select ".legal", /Standardvertragsklauseln/
+    assert_select ".legal", /Bosnien und Herzegowina/
+
+    get "/en/privacy"
+
     assert_select ".legal", /Standard Contractual Clauses/
     assert_select ".legal", /Bosnia and Herzegovina/
+  end
+
+  test "the terms are German by default and show the current prices" do
+    get "/de/terms"
+    assert_select "h1", "Allgemeine Geschäftsbedingungen"
+    assert_select ".legal", /420 € pro Jahr/
+
+    get "/bs/terms"
+    assert_select "h1", "Terms of service"
+    assert_select ".legal a[href=?]", "/de/terms"
   end
 
   test "legal pages and login lookup render" do

@@ -1,0 +1,65 @@
+<% company = Rails.configuration.x.company %>
+<% content_for :title, "Datenschutzerklärung – #{brand_name}" %>
+
+<section class="legal">
+  <div class="wrap">
+    <h1>Datenschutzerklärung</h1>
+    <p class="legal__meta">Stand: 26. November 2026</p>
+
+    <%# TODO: have a lawyer review this before launch (Art. 27 representative, Art. 9) %>
+    <p class="legal__draft">Entwurf. Diese Erklärung wird vor dem offiziellen Start rechtlich geprüft.</p>
+
+    <h2>1. Verantwortlicher</h2>
+    <p><%= company[:legal_name] %> (<%= company[:name] %>), <%= company[:address] %>, <%= company[:city] %>, Bosnien und Herzegowina. Vertreten durch die Direktorin <%= company[:director] %>. E-Mail: <%= mail_to Rails.configuration.x.contact_email %>.</p>
+    <p>Einen Datenschutzbeauftragten haben wir nicht bestellt. Fragen zum Datenschutz richten Sie bitte an die genannte E-Mail-Adresse.</p>
+
+    <h2>2. Wer wofür verantwortlich ist</h2>
+    <p>Für diese Website und für die Konten unserer Kunden, also der Gemeinden und Vereine, sind wir verantwortlich.</p>
+    <p>Wenn Sie an einem Terminal spenden, ist die Gemeinde verantwortlich, an die Ihre Spende geht. Wir verarbeiten Ihre Daten dann nur in ihrem Auftrag und nach ihren Weisungen (Art. 28 DSGVO). Fragen dazu und Anträge auf Auskunft oder Löschung richten Sie am besten direkt an die Gemeinde. Wir leiten Anfragen, die uns erreichen, an sie weiter.</p>
+
+    <h2>3. Aufruf der Website und der Terminals</h2>
+    <p>Bei jedem Aufruf verarbeiten unsere Server Ihre IP-Adresse, den Zeitpunkt, die aufgerufene Adresse und den Statuscode. Diese Angaben stehen in den Server-Protokollen unseres Hosting-Anbieters, die nach kurzer Zeit automatisch gelöscht werden. Zum Schutz vor Missbrauch, etwa vielen Anmeldeversuchen hintereinander, zählen wir Anfragen pro IP-Adresse für höchstens eine Stunde im Arbeitsspeicher.</p>
+    <p>Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und stabilen Betrieb (Art. 6 Abs. 1 lit. f DSGVO).</p>
+
+    <h2>4. Cookies</h2>
+    <p>Wir setzen nur ein technisch notwendiges Cookie („_donation_session“). Es hält Sie angemeldet und schützt Formulare vor Missbrauch. Es wird gelöscht, wenn Sie den Browser schließen oder sich abmelden. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG, für die anschließende Verarbeitung Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <p>Wir nutzen keine Analyse-, Tracking- oder Werbedienste und binden keine Inhalte anderer Anbieter ein. Die Schriftarten liegen auf unserem eigenen Server.</p>
+
+    <h2>5. Registrierung und Kundenkonto</h2>
+    <p>Für ein Kundenkonto speichern wir den Namen der Gemeinde, die gewählte Adresse, Name und E-Mail-Adresse der Nutzer, das Passwort in verschlüsselter Form (als Hash), Logo, Farben und Texte der Terminals sowie die Zugangsdaten zum Zahlungsdienstleister, die verschlüsselt gespeichert werden.</p>
+    <p>Rechtsgrundlage ist der Vertrag mit dem Kunden (Art. 6 Abs. 1 lit. b DSGVO). Wir speichern die Daten, solange das Konto besteht. Nach Ende des Vertrags löschen wir sie auf Wunsch, spätestens aber zwölf Monate nach Ablauf des letzten bezahlten Jahres oder der Testphase, soweit wir sie nicht nach Abschnitt 6 aufbewahren müssen.</p>
+
+    <h2>6. Abrechnung</h2>
+    <p>Für die Abrechnung speichern wir die Rechnungsanschrift, die gebuchten Leistungen, die Beträge und den Eingang der Überweisungen. Mit der Überweisung erhalten wir außerdem Name und Bankverbindung des Kontoinhabers.</p>
+    <p>Rechtsgrundlagen sind der Vertrag (Art. 6 Abs. 1 lit. b DSGVO) und gesetzliche Aufbewahrungspflichten (Art. 6 Abs. 1 lit. c DSGVO). Rechnungen und Buchungsbelege bewahren wir so lange auf, wie das Steuer- und Handelsrecht es verlangt, in der Regel zehn Jahre.</p>
+
+    <h2>7. E-Mails</h2>
+    <p>Wir versenden nur E-Mails, die zum Dienst gehören: Bestätigungen, Passwort-Links, Erinnerungen an das Ende der Testphase oder des Jahres und, wenn Spender ihre Adresse angeben, Spendenbestätigungen. Einen Newsletter gibt es nicht.</p>
+    <p>Für den Versand nutzen wir Postmark (AC PM LLC, Chicago, USA). Postmark erhält die Empfängeradresse und den Inhalt der E-Mail und speichert sie für den Versand und die Fehlersuche für begrenzte Zeit.</p>
+
+    <h2>8. Daten von Spendern</h2>
+    <p>Bei einer Spende speichern wir im Auftrag der Gemeinde den Betrag, die Währung, den Zeitpunkt, den Status der Zahlung und die Referenznummer des Zahlungsdienstleisters. Name und E-Mail-Adresse sind freiwillig; die E-Mail-Adresse nutzen wir nur für die Spendenbestätigung.</p>
+    <p>Die Kartendaten geben Sie am Kartenleser des Zahlungsdienstleisters ein. Sie erreichen uns nie. Der Zahlungsdienstleister, etwa SumUp, verarbeitet die Zahlung nach seinen eigenen Datenschutzbestimmungen.</p>
+    <p>Eine Spende an eine religiöse Gemeinde kann Rückschlüsse auf Ihre religiöse Überzeugung zulassen. Die Gemeinde ist dafür verantwortlich, dass sie diese Daten verarbeiten darf. Wir verwenden sie für keine eigenen Zwecke.</p>
+
+    <h2>9. Dienstleister</h2>
+    <p>Wir setzen diese Dienstleister ein und haben mit ihnen Verträge zur Auftragsverarbeitung geschlossen:</p>
+    <ul>
+      <li>Fly.io, Inc. (USA) betreibt unsere Server in Frankfurt am Main.</li>
+      <li>Neon (Databricks, Inc., USA) betreibt unsere Datenbank bei Amazon Web Services in Frankfurt am Main.</li>
+      <li>Postmark (AC PM LLC, USA) versendet unsere E-Mails, siehe Abschnitt 7.</li>
+    </ul>
+
+    <h2>10. Übermittlung in Drittländer</h2>
+    <p>Wir sitzen in Bosnien und Herzegowina. Für dieses Land gibt es keinen Angemessenheitsbeschluss der EU-Kommission. Unsere Mitarbeiter greifen von dort auf die Daten zu, um den Dienst zu betreiben und Kunden zu unterstützen. Grundlage dafür sind die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO).</p>
+    <p>Unsere Dienstleister haben ihren Sitz in den USA. Die Übermittlung dorthin stützt sich auf das EU-US Data Privacy Framework (Art. 45 DSGVO) oder, wo ein Anbieter nicht zertifiziert ist, auf Standardvertragsklauseln.</p>
+
+    <h2>11. Ihre Rechte</h2>
+    <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Soweit wir Daten auf Grundlage unseres berechtigten Interesses verarbeiten, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, widersprechen (Art. 21).</p>
+    <p>Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), insbesondere in dem Land, in dem Sie wohnen oder arbeiten.</p>
+    <p>Eine automatisierte Entscheidungsfindung oder ein Profiling findet nicht statt.</p>
+
+    <h2>12. Änderungen</h2>
+    <p>Wir passen diese Erklärung an, wenn sich der Dienst oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>
+  </div>
+</section>

@@ -16,12 +16,19 @@ class MarketingController < ApplicationController
   end
 
   def privacy
+    render locale: [legal_text_locale]
   end
 
   def terms
+    render locale: [legal_text_locale]
   end
 
   private
+
+  # Legal texts exist in German (binding) and English; other locales get English
+  def legal_text_locale
+    I18n.locale == :de ? :de : :en
+  end
 
   def switch_locale(&action)
     I18n.with_locale(params[:locale], &action)

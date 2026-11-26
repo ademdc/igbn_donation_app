@@ -23,6 +23,7 @@ en:
       custom: "Other amount"
       donate: "Donate now"
       colors: "Your colours"
+      text: "You choose the logo, colours, heading and amounts. Try it:"
       color_names: { teal: "Green", blue: "Blue", plum: "Plum", clay: "Terracotta" }
     how:
       title: "How it works"
