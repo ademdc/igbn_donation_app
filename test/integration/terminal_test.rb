@@ -25,10 +25,11 @@ class TerminalPageTest < ActionDispatch::IntegrationTest
     assert_select ".kiosk__test"
   end
 
-  test "donor details come before the amounts, because a preset amount starts the payment" do
+  # Amounts come first; a preset tap still starts the payment, so name and email are filled in before tapping or with a custom amount
+  test "donor details come after the amounts" do
     get "/"
 
-    assert_operator response.body.index('id="donorName"'), :<, response.body.index("preset-amount-btn")
+    assert_operator response.body.index("preset-amount-btn"), :<, response.body.index('id="donorName"')
   end
 
   test "the donate button is only there to confirm a custom amount" do

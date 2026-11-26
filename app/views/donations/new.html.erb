@@ -39,19 +39,6 @@
       <p class="kiosk__closed"><%= t("terminal.closed") %></p>
     <% else %>
       <div id="donationForm">
-        <% if @account.collect_donor_details? %>
-          <div class="donor">
-            <div>
-              <label class="kiosk__label" for="donorName"><%= t("terminal.name_optional") %></label>
-              <input type="text" id="donorName" autocomplete="off">
-            </div>
-            <div>
-              <label class="kiosk__label" for="donorEmail"><%= t("terminal.email_optional") %></label>
-              <input type="email" id="donorEmail" autocomplete="off">
-            </div>
-          </div>
-        <% end %>
-
         <p class="kiosk__label" id="amount-label"><%= t("terminal.select_amount") %></p>
         <div class="amounts" role="group" aria-labelledby="amount-label">
           <% @account.preset_amounts.each do |amount| %>
@@ -64,6 +51,19 @@
           <div class="custom-amount">
             <span aria-hidden="true"><%= currency_symbol(@account.currency) %></span>
             <input type="number" id="customAmount" step="0.01" min="1" max="<%= Donation::MAX_AMOUNT %>" inputmode="decimal" placeholder="0.00">
+          </div>
+        <% end %>
+
+        <% if @account.collect_donor_details? %>
+          <div class="donor">
+            <div>
+              <label class="kiosk__label" for="donorName"><%= t("terminal.name_optional") %></label>
+              <input type="text" id="donorName" autocomplete="off">
+            </div>
+            <div>
+              <label class="kiosk__label" for="donorEmail"><%= t("terminal.email_optional") %></label>
+              <input type="email" id="donorEmail" autocomplete="off">
+            </div>
           </div>
         <% end %>
 
