@@ -45,7 +45,6 @@ en:
         - "Totals per day, week and month"
         - "All terminals compared"
         - "Every donation with its status and terminal"
-        - "Test payments never count as income"
       mock_label: "Last 30 days"
     benefits:
       title: "Made for your donors, not the office"

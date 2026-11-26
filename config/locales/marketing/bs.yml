@@ -45,7 +45,6 @@ bs:
         - "Iznosi po danu, sedmici i mjesecu"
         - "Poređenje svih terminala"
         - "Svaka donacija sa statusom i terminalom"
-        - "Testna plaćanja se nikad ne računaju kao prihod"
       mock_label: "Zadnjih 30 dana"
     benefits:
       title: "Napravljeno za vaše donatore, ne za kancelariju"

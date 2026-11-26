@@ -45,7 +45,6 @@ de:
         - "Summen pro Tag, Woche und Monat"
         - "Vergleich aller Terminals"
         - "Jede Spende mit Status und Terminal"
-        - "Testzahlungen zählen nie zu den Einnahmen"
       mock_label: "Letzte 30 Tage"
     benefits:
       title: "Gemacht für Ihre Spender, nicht fürs Büro"
