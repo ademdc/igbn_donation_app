@@ -13,7 +13,7 @@ de:
       cta: "Kostenlos testen"
     hero:
       title: "Spenden per Karte, direkt bei Ihnen vor Ort."
-      lead: "Ein Tablet am Eingang, ein Kartenleser daneben. Spender wählen einen Betrag und halten die Karte hin. Das Geld geht direkt auf Ihr Konto, ohne Umweg über uns."
+      lead: "Ein Tablet am Eingang, ein Kartenleser daneben. Spender wählen einen Betrag und halten die Karte hin. Das Geld geht direkt auf Ihr Konto."
       cta: "Kostenlos testen"
       note: "30 Tage kostenlos, keine Kreditkarte nötig."
     demo:
@@ -28,14 +28,14 @@ de:
     how:
       title: "So funktioniert's"
       steps:
-        - title: "Konto anlegen"
-          text: "Sie erhalten eine eigene Adresse und ein erstes Terminal im Testmodus. So sehen Sie sofort, wie alles aussieht."
+        - title: "Benutzerkonto anlegen"
+          text: "Sie erhalten Ihre eigene Webadresse und ein Testkonto und sehen sofort, wie alles aussieht."
         - title: "Terminal gestalten"
-          text: "Logo, Farben, Überschrift, Unterzeile und Beträge legen Sie selbst fest, in jeder Sprache Ihrer Spender."
-        - title: "Zahlungsanbieter verbinden"
-          text: "Tragen Sie die Zugangsdaten Ihres Anbieters ein und koppeln Sie den Kartenleser. Die Anleitung für SumUp finden Sie im Dashboard."
+          text: "Fügen Sie Ihr Logo, Ihre Farben und Beträge hinzu."
+        - title: "Kartenleser verbinden"
+          text: "Verbinden Sie im Dashboard Ihr Zahlungskonto und Ihren Kartenleser."
         - title: "Tablet aufstellen"
-          text: "Öffnen Sie die Adresse des Terminals auf einem Tablet oder Bildschirm. Jeder Kartenleser bekommt seine eigene Adresse."
+          text: "Öffnen Sie die Adresse des Terminals auf dem Tablet, und die Spenden können kommen."
       addresses: "Eine Adresse pro Terminal"
       address_labels: { main: "Haupteingang", reception: "Empfang", cafe: "Café" }
     stats:

@@ -13,7 +13,7 @@ bs:
       cta: "Isprobajte besplatno"
     hero:
       title: "Donacije karticom, direktno kod vas."
-      lead: "Tablet na ulazu, kartični čitač pored njega. Donatori izaberu iznos i prislone karticu. Novac ide direktno na vaš račun, nikad preko nas."
+      lead: "Tablet na ulazu, kartični čitač pored njega. Donatori izaberu iznos i prislone karticu. Novac ide direktno na vaš račun."
       cta: "Isprobajte besplatno"
       note: "30 dana besplatno, kreditna kartica nije potrebna."
     demo:
@@ -28,14 +28,14 @@ bs:
     how:
       title: "Kako radi"
       steps:
-        - title: "Otvorite račun"
-          text: "Dobijate vlastitu adresu i prvi terminal u testnom načinu, pa odmah vidite kako sve izgleda."
+        - title: "Otvorite korisnički račun"
+          text: "Dobijate vlastitu web adresu i testni korisnički račun i odmah vidite kako sve izgleda."
         - title: "Uredite terminal"
-          text: "Logo, boje, naslov, podnaslov i iznose birate sami, na svakom jeziku vaših donatora."
-        - title: "Povežite pružatelja plaćanja"
-          text: "Unesite pristupne podatke svog pružatelja i uparite kartični čitač. Uputstvo za SumUp nalazi se na kontrolnoj ploči."
+          text: "Dodajte svoj logo, boje i iznose."
+        - title: "Povežite kartični čitač"
+          text: "Na kontrolnoj ploči povežite svoj račun za plaćanje i kartični čitač."
         - title: "Postavite tablet"
-          text: "Otvorite adresu terminala na tabletu ili ekranu. Svaki kartični čitač dobija vlastitu adresu."
+          text: "Otvorite adresu terminala na tabletu i spremni ste za donacije."
       addresses: "Jedna adresa po terminalu"
       address_labels: { main: "Glavni ulaz", reception: "Recepcija", cafe: "Kafić" }
     stats:

@@ -13,7 +13,7 @@ en:
       cta: "Try it free"
     hero:
       title: "Card donations, right where your donors are."
-      lead: "A tablet at the entrance, a card reader beside it. People choose an amount and tap their card. The money goes straight to your account, never through us."
+      lead: "A tablet at the entrance, a card reader beside it. People choose an amount and tap their card. The money goes straight to your account."
       cta: "Try it free"
       note: "30 days free, no credit card needed."
     demo:
@@ -28,14 +28,14 @@ en:
     how:
       title: "How it works"
       steps:
-        - title: "Create your account"
-          text: "You get your own address and a first terminal in test mode, so you can see how everything looks right away."
+        - title: "Create your user account"
+          text: "You get your own web address and a test account, and see right away how everything looks."
         - title: "Design your terminal"
-          text: "Set the logo, colours, header, subheader and amounts yourself, in every language your donors speak."
-        - title: "Connect your payment provider"
-          text: "Enter your provider's credentials and pair the card reader. You'll find the SumUp guide in your dashboard."
+          text: "Add your logo, colours and amounts."
+        - title: "Connect your card reader"
+          text: "Connect your payment account and card reader in the dashboard."
         - title: "Set up the tablet"
-          text: "Open the terminal's address on a tablet or screen. Each card reader gets its own address."
+          text: "Open the terminal's address on the tablet, and you're ready for donations."
       addresses: "One address per terminal"
       address_labels: { main: "Main entrance", reception: "Reception", cafe: "Café" }
     stats:
