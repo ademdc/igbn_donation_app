@@ -1,4 +1,8 @@
 en:
+  date:
+    formats:
+      promo: "%-d %B"
+      promo_day: "%-d"
   marketing:
     meta:
       title: "Card donations for charities and organisations"
@@ -69,6 +73,9 @@ en:
       title: "Simple pricing for every organisation"
       plan: "Organisation"
       price: "€35"
+      price_format: "€%{amount}"
+      regular: "Regular price:"
+      promo: "Sale price: %{from}–%{to}"
       per: "per month, billed yearly (€420 a year)"
       includes:
         - "Free to test for 30 days"

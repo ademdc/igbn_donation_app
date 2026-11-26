@@ -58,6 +58,16 @@ body.marketing {
   padding-inline: var(--gutter);
 }
 
+/* Read by screen readers, not shown */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;
@@ -571,6 +581,28 @@ body.marketing {
   font-size: clamp(3.5rem, 7vw, 5.5rem);
   line-height: 1;
   letter-spacing: -0.04em;
+}
+
+.plan__promo {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--saffron);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.plan__regular {
+  margin-right: 0.35rem;
+  font-size: 0.45em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--mist-strong);
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--saffron);
+  vertical-align: middle;
 }
 
 .plan__per {

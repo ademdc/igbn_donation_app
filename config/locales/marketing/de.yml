@@ -1,4 +1,8 @@
 de:
+  date:
+    formats:
+      promo: "%-d. %B"
+      promo_day: "%-d."
   marketing:
     meta:
       title: "Kartenspenden für Vereine und Organisationen"
@@ -69,6 +73,9 @@ de:
       title: "Einfache Preise für jede Organisation"
       plan: "Organisation"
       price: "35 €"
+      price_format: "%{amount} €"
+      regular: "Regulärer Preis:"
+      promo: "Aktionspreis: %{from}–%{to}"
       per: "pro Monat, jährlich abgerechnet (420 € im Jahr)"
       includes:
         - "30 Tage kostenlos testen"

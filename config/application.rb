@@ -46,6 +46,13 @@ module DonationApp
       pdv: "423057970009"
     }
 
+    # December offer on the pricing card: the regular price is shown struck through until ends_on
+    config.x.promo = {
+      regular_price: "55",
+      starts_on: Date.new(2026, 12, 1),
+      ends_on: Date.new(2026, 12, 31)
+    }
+
     # Bank account shown to accounts paying by transfer
     config.x.bank_transfer = {
       beneficiary: "Everline d.o.o.",

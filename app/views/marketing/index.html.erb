@@ -159,7 +159,16 @@
       <div class="plans plans--single">
         <article class="plan plan--full" aria-labelledby="plan-title">
           <h3 class="plan__name" id="plan-title"><%= t("marketing.pricing.plan") %></h3>
-          <p class="plan__price"><%= t("marketing.pricing.price") %></p>
+          <% promo = Rails.configuration.x.promo %>
+          <% if Date.current <= promo[:ends_on] %>
+            <p class="plan__promo"><%= t("marketing.pricing.promo", from: l(promo[:starts_on], format: :promo_day), to: l(promo[:ends_on], format: :promo)) %></p>
+          <% end %>
+          <p class="plan__price">
+            <% if Date.current <= promo[:ends_on] %>
+              <s class="plan__regular"><span class="visually-hidden"><%= t("marketing.pricing.regular") %></span><%= t("marketing.pricing.price_format", amount: promo[:regular_price]) %></s>
+            <% end %>
+            <%= t("marketing.pricing.price") %>
+          </p>
           <p class="plan__per"><%= t("marketing.pricing.per") %></p>
           <ul class="plan__includes">
             <% t("marketing.pricing.includes").each do |line| %>

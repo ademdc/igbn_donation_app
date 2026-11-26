@@ -19,9 +19,24 @@ class MarketingTest < ActionDispatch::IntegrationTest
   test "pricing shows the yearly plan, extra terminals and the guarantee" do
     { "de" => ["35 €", "+5 €"], "en" => ["€35", "+€5"], "bs" => ["35 €", "+5 €"] }.each do |locale, (price, addon)|
       get "/#{locale}"
-      assert_select ".plan__price", price
+      assert_select ".plan__price", /#{Regexp.escape(price)}\z/
       assert_select ".plan__addon", /#{Regexp.escape(addon)}/
       assert_select ".plan__guarantee p", /120/
+    end
+  end
+
+  test "the December offer shows the regular price struck through until it ends" do
+    travel_to Date.new(2026, 12, 15) do
+      get "/de"
+      assert_select ".plan__promo", "Aktionspreis: 1.–31. Dezember"
+      assert_select ".plan__regular", /55 €/
+    end
+
+    travel_to Date.new(2027, 1, 1) do
+      get "/de"
+      assert_select ".plan__promo", 0
+      assert_select ".plan__regular", 0
+      assert_select ".plan__price", "35 €"
     end
   end
 

@@ -1,4 +1,8 @@
 bs:
+  date:
+    formats:
+      promo: "%-d. %B"
+      promo_day: "%-d."
   marketing:
     meta:
       title: "Donacije karticom za udruženja i organizacije"
@@ -69,6 +73,9 @@ bs:
       title: "Jednostavne cijene za svaku organizaciju"
       plan: "Organizacija"
       price: "35 €"
+      price_format: "%{amount} €"
+      regular: "Redovna cijena:"
+      promo: "Akcijska cijena: %{from}–%{to}"
       per: "mjesečno, plaćanje godišnje (420 € godišnje)"
       includes:
         - "30 dana besplatnog testiranja"
