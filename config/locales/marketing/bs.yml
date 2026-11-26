@@ -24,7 +24,7 @@ bs:
       donate: "Donirajte sada"
       processing: "Prislonite karticu na čitač"
       success: "Hvala vam na donaciji!"
-      title: "Vaša personalizacija"
+      title: "Izgled birate vi"
       colors: "Vaše boje"
       text: "Logo, boje, naslov i iznose određujete sami. Isprobajte na interaktivnom widgetu:"
       color_names: { teal: "Zelena", blue: "Plava", plum: "Šljiva", clay: "Terakota" }

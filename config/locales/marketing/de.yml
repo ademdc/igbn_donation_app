@@ -24,7 +24,7 @@ de:
       donate: "Jetzt spenden"
       processing: "Bitte halten Sie die Karte an den Leser"
       success: "Danke für Ihre Spende!"
-      title: "Ihre Personalisierung"
+      title: "Das Aussehen bestimmen Sie"
       colors: "Ihre Farben"
       text: "Logo, Farben, Überschrift und Beträge legen Sie selbst fest. Probieren Sie es im interaktiven Widget aus:"
       color_names: { teal: "Grün", blue: "Blau", plum: "Pflaume", clay: "Terrakotta" }
