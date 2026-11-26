@@ -22,6 +22,8 @@ de:
       subheader: "Für unser neues Bauprojekt"
       custom: "Eigener Betrag"
       donate: "Jetzt spenden"
+      processing: "Bitte halten Sie die Karte an den Leser"
+      success: "Danke für Ihre Spende!"
       colors: "Ihre Farben"
       text: "Logo, Farben, Überschrift und Beträge legen Sie selbst fest. Probieren Sie es aus:"
       color_names: { teal: "Grün", blue: "Blau", plum: "Pflaume", clay: "Terrakotta" }

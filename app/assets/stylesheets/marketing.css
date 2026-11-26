@@ -744,6 +744,7 @@ body.marketing {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .term-mock__spinner { animation-duration: 3s; }
 }
 
 /* Find my organisation */
@@ -1024,16 +1025,38 @@ body.marketing {
   background: var(--paper);
   color: var(--ink);
 }
+/* The screens share one grid cell, so the card keeps the height of the tallest */
+.term-mock__card { display: grid; }
+.term-mock__screen { grid-area: 1 / 1; }
+.term-mock__screen[hidden] { display: block; visibility: hidden; }
+.term-mock__screen[data-screen="processing"],
+.term-mock__screen[data-screen="success"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+.term-mock__screen[data-screen][hidden] { visibility: hidden; }
+
 .term-mock__amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
-.term-mock__amounts span {
+.term-mock__amounts button {
   padding: 0.8rem 0.25rem;
   border: 2px solid var(--mist);
   border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.35rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
-.term-mock__amounts .is-selected { border-color: var(--mock-primary); }
+.term-mock__amounts button:hover { border-color: var(--mist-strong); }
+.term-mock__amounts button[aria-pressed="true"] {
+  border-color: var(--mock-primary);
+  background: color-mix(in srgb, var(--mock-primary) 10%, var(--paper));
+}
 .term-mock__custom {
   margin-top: 0.6rem;
   padding: 0.55rem;
@@ -1042,8 +1065,35 @@ body.marketing {
   color: var(--ink-soft);
   font-size: 0.95rem;
 }
+.term-mock__spinner {
+  width: 3rem;
+  height: 3rem;
+  border: 4px solid var(--mist);
+  border-top-color: var(--mock-primary);
+  border-radius: 50%;
+  animation: term-spin 900ms linear infinite;
+}
+@keyframes term-spin { to { transform: rotate(360deg); } }
+.term-mock__tick {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--mock-primary);
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.term-mock__status { font-weight: 700; font-size: 1.05rem; }
+.term-mock__status strong { display: block; margin-top: 0.25rem; font-family: var(--font-display); font-size: 1.6rem; }
 .term-mock__donate {
+  display: block;
+  width: 100%;
   margin-top: 0.6rem;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
   padding: 0.75rem;
   border-radius: 10px;
   background: var(--mock-primary);

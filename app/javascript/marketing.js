@@ -12,6 +12,34 @@ document.querySelectorAll("[data-color-demo]").forEach((root) => {
   })
 })
 
+// The same demo also plays a donation: select an amount, "pay", thank-you screen, back to the start.
+document.querySelectorAll("[data-pay-demo]").forEach((card) => {
+  const amounts = card.querySelectorAll("[data-amount]")
+  const paidAmount = card.querySelector("[data-paid-amount]")
+  const screens = card.querySelectorAll("[data-screen]")
+  let selected = card.querySelector('[data-amount][aria-pressed="true"]').dataset.amount
+  let timers = []
+
+  const show = (name) => screens.forEach((screen) => { screen.hidden = screen.dataset.screen !== name })
+
+  amounts.forEach((button) => {
+    button.addEventListener("click", () => {
+      amounts.forEach((other) => other.setAttribute("aria-pressed", String(other === button)))
+      selected = button.dataset.amount
+    })
+  })
+
+  card.querySelector("[data-pay]").addEventListener("click", () => {
+    timers.forEach(clearTimeout)
+    paidAmount.textContent = selected
+    show("processing")
+    timers = [
+      setTimeout(() => show("success"), 2200),
+      setTimeout(() => show("form"), 5000)
+    ]
+  })
+})
+
 // Signup: suggest the address from the name and check availability while typing.
 function slugify(value) {
   return value

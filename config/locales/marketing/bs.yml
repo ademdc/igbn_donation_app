@@ -22,6 +22,8 @@ bs:
       subheader: "Za naš novi projekat"
       custom: "Drugi iznos"
       donate: "Donirajte sada"
+      processing: "Prislonite karticu na čitač"
+      success: "Hvala vam na donaciji!"
       colors: "Vaše boje"
       text: "Logo, boje, naslov i iznose određujete sami. Isprobajte:"
       color_names: { teal: "Zelena", blue: "Plava", plum: "Šljiva", clay: "Terakota" }

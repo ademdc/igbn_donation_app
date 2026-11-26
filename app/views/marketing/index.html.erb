@@ -102,12 +102,25 @@
           <p class="term-mock__name">Demo e.V.</p>
           <p class="term-mock__header"><%= t("marketing.demo.header") %></p>
           <p class="term-mock__sub"><%= t("marketing.demo.subheader") %></p>
-          <div class="term-mock__card" aria-hidden="true">
-            <div class="term-mock__amounts">
-              <span>€5</span><span class="is-selected">€10</span><span>€20</span>
+          <%# A pretend donation: pick an amount, "pay", see the thank-you screen, start over %>
+          <div class="term-mock__card" data-pay-demo>
+            <div class="term-mock__screen" data-screen="form">
+              <div class="term-mock__amounts" role="group" aria-label="<%= t("marketing.demo.label") %>">
+                <% [5, 10, 20].each do |amount| %>
+                  <button type="button" data-amount="€<%= amount %>" aria-pressed="<%= amount == 10 %>">€<%= amount %></button>
+                <% end %>
+              </div>
+              <p class="term-mock__custom"><%= t("marketing.demo.custom") %></p>
+              <button type="button" class="term-mock__donate" data-pay><%= t("marketing.demo.donate") %></button>
             </div>
-            <p class="term-mock__custom"><%= t("marketing.demo.custom") %></p>
-            <p class="term-mock__donate"><%= t("marketing.demo.donate") %></p>
+            <div class="term-mock__screen" data-screen="processing" hidden>
+              <span class="term-mock__spinner" aria-hidden="true"></span>
+              <p class="term-mock__status" role="status"><%= t("marketing.demo.processing") %></p>
+            </div>
+            <div class="term-mock__screen" data-screen="success" hidden>
+              <span class="term-mock__tick" aria-hidden="true">✓</span>
+              <p class="term-mock__status" role="status"><%= t("marketing.demo.success") %> <strong data-paid-amount>€10</strong></p>
+            </div>
           </div>
         </div>
 
