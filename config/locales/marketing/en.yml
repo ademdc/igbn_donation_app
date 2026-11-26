@@ -24,8 +24,9 @@ en:
       donate: "Donate now"
       processing: "Please tap your card on the reader"
       success: "Thank you for your donation!"
+      title: "Your personalisation"
       colors: "Your colours"
-      text: "You choose the logo, colours, heading and amounts. Try it:"
+      text: "You choose the logo, colours, heading and amounts. Try it in the interactive widget:"
       color_names: { teal: "Green", blue: "Blue", plum: "Plum", clay: "Terracotta" }
     how:
       title: "How it works"
