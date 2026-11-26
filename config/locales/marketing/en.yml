@@ -33,7 +33,7 @@ en:
         - title: "Design your terminal"
           text: "Add your logo, colours and amounts."
         - title: "Connect your card reader"
-          text: "Connect your payment account and card reader in the dashboard."
+          text: "In your user account, connect your bank account for payments and your card reader."
         - title: "Set up the tablet"
           text: "Open the terminal's address on the tablet, and you're ready for donations."
       addresses: "One address per terminal"

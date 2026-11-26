@@ -33,7 +33,7 @@ bs:
         - title: "Uredite terminal"
           text: "Dodajte svoj logo, boje i iznose."
         - title: "Povežite kartični čitač"
-          text: "Na kontrolnoj ploči povežite svoj račun za plaćanje i kartični čitač."
+          text: "Na korisničkom računu povežite svoj bankovni račun za plaćanje i kartični čitač."
         - title: "Postavite tablet"
           text: "Otvorite adresu terminala na tabletu i spremni ste za donacije."
       addresses: "Jedna adresa po terminalu"
