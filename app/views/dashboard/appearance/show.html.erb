@@ -74,6 +74,11 @@
         <%= form.label :amount_size, t("app.appearance.amount_size") %>
         <%= form.select :amount_size, Account::AMOUNT_SIZES.map { |size| [t("app.appearance.amount_sizes.#{size}"), size] } %>
       </div>
+      <div class="field">
+        <%= form.label :amount_columns, t("app.appearance.amount_columns") %>
+        <%= form.select :amount_columns, Account::AMOUNT_COLUMNS.map { |count| [t("app.appearance.amount_columns_count", count: count), count] },
+              include_blank: t("app.appearance.amount_columns_auto") %>
+      </div>
       <label class="choice"><%= form.check_box :allow_custom_amount %><span><%= t("app.appearance.allow_custom_amount") %></span></label>
       <label class="choice"><%= form.check_box :collect_donor_details %><span><%= t("app.appearance.collect_donor_details") %></span></label>
       <label class="choice"><%= form.check_box :show_recent_donations %><span><%= t("app.appearance.show_recent_donations") %></span></label>

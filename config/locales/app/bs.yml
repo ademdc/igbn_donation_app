@@ -165,6 +165,9 @@ bs:
       name: "Naziv organizacije"
       name_hint: "Prikazuje se na terminalu kada logo nije postavljen, i u e-mailovima."
       amount_size: "Veličina dugmadi s iznosima"
+      amount_columns: "Dugmadi po redu"
+      amount_columns_auto: "Automatski"
+      amount_columns_count: "%{count} po redu"
       amount_sizes:
         normal: "Normalna"
         large: "Velika"

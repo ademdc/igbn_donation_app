@@ -37,7 +37,7 @@ module Dashboard
     def appearance_params
       copy_fields = Account::LOCALES.index_with { Account::COPY_KEYS }
       permitted = params.require(:account).permit(
-        :name, :primary_color, :accent_color, :background_color, :currency, :time_zone, :preset_amounts_text, :amount_size,
+        :name, :primary_color, :accent_color, :background_color, :currency, :time_zone, :preset_amounts_text, :amount_size, :amount_columns,
         :allow_custom_amount, :collect_donor_details, :show_recent_donations, :receipt_footer,
         locales: [], terminal_copy: copy_fields
       )

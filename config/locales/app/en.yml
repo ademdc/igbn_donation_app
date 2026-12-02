@@ -152,6 +152,9 @@ en:
       name: "Organisation name"
       name_hint: "Shown on the terminal when no logo is uploaded, and in emails."
       amount_size: "Size of the amount buttons"
+      amount_columns: "Buttons per row"
+      amount_columns_auto: "Automatic"
+      amount_columns_count: "%{count} per row"
       amount_sizes:
         normal: "Normal"
         large: "Large"

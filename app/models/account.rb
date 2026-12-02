@@ -8,6 +8,7 @@ class Account < ApplicationRecord
   COPY_MAX_LENGTH = 300
   MAX_PRESET_AMOUNTS = 6
   AMOUNT_SIZES = %w[normal large xlarge].freeze
+  AMOUNT_COLUMNS = [2, 3].freeze
   COLOR_FORMAT = /\A#[0-9a-f]{6}\z/i
   TRIAL_LENGTH = 30.days
   BASE_PRICE_CENTS = 3500            # per month, billed yearly
@@ -44,6 +45,7 @@ class Account < ApplicationRecord
   validates :extra_terminals, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: MAX_EXTRA_TERMINALS }
   validates :currency, inclusion: { in: CURRENCIES }
   validates :amount_size, inclusion: { in: AMOUNT_SIZES }
+  validates :amount_columns, inclusion: { in: AMOUNT_COLUMNS }, allow_nil: true
   validates :time_zone, inclusion: { in: ActiveSupport::TimeZone.all.map(&:name) }
   validates :primary_color, :accent_color, :background_color, format: { with: COLOR_FORMAT }
   validate :locales_supported

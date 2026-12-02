@@ -49,12 +49,16 @@ class DashboardTest < ActionDispatch::IntegrationTest
   end
 
   test "renames the organisation and sets the amount button size" do
-    patch "/dashboard/appearance", params: { account: { name: "Nova Džamija", amount_size: "xlarge" } }
+    patch "/dashboard/appearance", params: { account: { name: "Nova Džamija", amount_size: "xlarge", amount_columns: "2" } }
 
     assert_redirected_to "/dashboard/appearance"
     @account.reload
     assert_equal "Nova Džamija", @account.name
     assert_equal "xlarge", @account.amount_size
+    assert_equal 2, @account.amount_columns
+
+    patch "/dashboard/appearance", params: { account: { amount_columns: "" } }
+    assert_nil @account.reload.amount_columns
 
     patch "/dashboard/appearance", params: { account: { name: "", amount_size: "huge" } }
     assert_response :unprocessable_entity

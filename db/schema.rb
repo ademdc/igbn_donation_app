@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_02_120000) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_02_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -43,6 +43,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_120000) do
     t.string "country"
     t.string "last_reminder"
     t.string "amount_size", default: "normal", null: false
+    t.integer "amount_columns"
     t.index ["subdomain"], name: "index_accounts_on_subdomain", unique: true
   end
 

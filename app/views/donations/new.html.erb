@@ -40,7 +40,7 @@
     <% else %>
       <div id="donationForm">
         <p class="kiosk__label" id="amount-label"><%= t("terminal.select_amount") %></p>
-        <div class="amounts amounts--<%= @account.amount_size %>" role="group" aria-labelledby="amount-label">
+        <div class="amounts amounts--<%= @account.amount_size %><%= " amounts--cols-#{@account.amount_columns}" if @account.amount_columns %>" role="group" aria-labelledby="amount-label">
           <% @account.preset_amounts.each do |amount| %>
             <button type="button" class="amount preset-amount-btn" data-amount="<%= amount.to_f %>"><%= preset_money(amount, @account.currency) %></button>
           <% end %>

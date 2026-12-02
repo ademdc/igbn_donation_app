@@ -169,6 +169,9 @@ de:
       name: "Name der Organisation"
       name_hint: "Erscheint auf dem Terminal, wenn kein Logo hochgeladen ist, und in E-Mails."
       amount_size: "Größe der Betragsschaltflächen"
+      amount_columns: "Schaltflächen pro Zeile"
+      amount_columns_auto: "Automatisch"
+      amount_columns_count: "%{count} pro Zeile"
       amount_sizes:
         normal: "Normal"
         large: "Groß"
