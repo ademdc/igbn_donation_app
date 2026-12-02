@@ -162,6 +162,13 @@ bs:
         subtitle: "Podnaslov"
         thank_you: "Tekst zahvale nakon donacije"
       amounts: "Iznosi"
+      name: "Naziv organizacije"
+      name_hint: "Prikazuje se na terminalu kada logo nije postavljen, i u e-mailovima."
+      amount_size: "Veličina dugmadi s iznosima"
+      amount_sizes:
+        normal: "Normalna"
+        large: "Velika"
+        xlarge: "Vrlo velika"
       preset_amounts: "Unaprijed zadani iznosi"
       preset_hint: "Odvojeni zarezom, najviše %{count}."
       currency: "Valuta"

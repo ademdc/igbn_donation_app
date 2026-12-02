@@ -149,6 +149,13 @@ en:
         subtitle: "Subheader"
         thank_you: "Thank-you message after donating"
       amounts: "Amounts"
+      name: "Organisation name"
+      name_hint: "Shown on the terminal when no logo is uploaded, and in emails."
+      amount_size: "Size of the amount buttons"
+      amount_sizes:
+        normal: "Normal"
+        large: "Large"
+        xlarge: "Extra large"
       preset_amounts: "Preset amounts"
       preset_hint: "Separated by commas, %{count} at most."
       currency: "Currency"

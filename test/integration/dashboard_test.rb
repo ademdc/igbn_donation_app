@@ -48,6 +48,19 @@ class DashboardTest < ActionDispatch::IntegrationTest
     assert_equal "Neuer Titel", @account.terminal_text(:title, :de)
   end
 
+  test "renames the organisation and sets the amount button size" do
+    patch "/dashboard/appearance", params: { account: { name: "Nova Džamija", amount_size: "xlarge" } }
+
+    assert_redirected_to "/dashboard/appearance"
+    @account.reload
+    assert_equal "Nova Džamija", @account.name
+    assert_equal "xlarge", @account.amount_size
+
+    patch "/dashboard/appearance", params: { account: { name: "", amount_size: "huge" } }
+    assert_response :unprocessable_entity
+    assert_equal "Nova Džamija", @account.reload.name
+  end
+
   test "refuses bad appearance values" do
     patch "/dashboard/appearance", params: { account: { primary_color: "red", locales: [""] } }
 

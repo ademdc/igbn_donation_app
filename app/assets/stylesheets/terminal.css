@@ -35,7 +35,7 @@ body.terminal {
 .kiosk {
   max-width: 44rem;
   margin: 0 auto;
-  padding: clamp(1rem, 3vw, 2.5rem) 1rem 3rem;
+  padding: clamp(2rem, 6vw, 4.5rem) 1rem 3rem;
   display: grid;
   gap: 1.5rem;
 }
@@ -121,6 +121,10 @@ body.terminal {
   cursor: pointer;
   touch-action: manipulation;
 }
+.amounts--large { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; }
+.amounts--large .amount { min-height: 7.5rem; font-size: clamp(2rem, 6.5vw, 2.75rem); }
+.amounts--xlarge { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.25rem; }
+.amounts--xlarge .amount { min-height: 10rem; font-size: clamp(2.5rem, 8vw, 3.5rem); }
 .amount:hover { border-color: var(--primary); }
 .amount[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
 .amount:disabled { cursor: default; }

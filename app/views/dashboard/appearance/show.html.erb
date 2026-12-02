@@ -9,6 +9,11 @@
 
     <section class="panel">
       <h2 class="panel__title"><%= t("app.appearance.brand") %></h2>
+      <div class="field">
+        <%= form.label :name, t("app.appearance.name") %>
+        <%= form.text_field :name, required: true, maxlength: 100, "aria-describedby": "name-hint" %>
+        <p class="field__hint" id="name-hint"><%= t("app.appearance.name_hint") %></p>
+      </div>
       <div class="colors">
         <% { primary_color: "primary", accent_color: "accent", background_color: "background" }.each do |attribute, slot| %>
           <div class="field">
@@ -64,6 +69,10 @@
           <%= form.select :currency, Account::CURRENCIES %>
           <p class="field__hint"><%= t("app.appearance.currency_hint") %></p>
         </div>
+      </div>
+      <div class="field">
+        <%= form.label :amount_size, t("app.appearance.amount_size") %>
+        <%= form.select :amount_size, Account::AMOUNT_SIZES.map { |size| [t("app.appearance.amount_sizes.#{size}"), size] } %>
       </div>
       <label class="choice"><%= form.check_box :allow_custom_amount %><span><%= t("app.appearance.allow_custom_amount") %></span></label>
       <label class="choice"><%= form.check_box :collect_donor_details %><span><%= t("app.appearance.collect_donor_details") %></span></label>

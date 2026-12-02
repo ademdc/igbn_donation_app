@@ -166,6 +166,13 @@ de:
         subtitle: "Unterzeile"
         thank_you: "Dankestext nach der Spende"
       amounts: "Beträge"
+      name: "Name der Organisation"
+      name_hint: "Erscheint auf dem Terminal, wenn kein Logo hochgeladen ist, und in E-Mails."
+      amount_size: "Größe der Betragsschaltflächen"
+      amount_sizes:
+        normal: "Normal"
+        large: "Groß"
+        xlarge: "Sehr groß"
       preset_amounts: "Vorgegebene Beträge"
       preset_hint: "Mit Komma getrennt, höchstens %{count}."
       currency: "Währung"
